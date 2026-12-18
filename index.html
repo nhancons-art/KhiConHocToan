@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=uQvsuh2s49ORbpQGdF4Qo9-OQfLBJbuw1ysaqTJBVAGBbRZouZ_inogH3SsSJsvG-QRnzzo0htUhKNnhA_PIHINM9H888oHnteWpQrVR-KVhCOdONMBhmKh0IeUTtX3wPf6-L9zvi4_MKBHh2r55ex31AStJX5XajYu_xRdAtBuAXehc4vsoM90sdr4n733psO4B5S-Z24yp6dDKy8VPAvBf5JOsu7V-qGdURy-esSKc3YFL6pzHX-pdoEZxOsgEuP153ABqRqCcto_ysbUvlas1WKevTjzWkcZr5oJV61P5mQJZbno57tHsYQ0cTAL0" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCak5ETmpZemcyTlRrNFpEazNaamxpTURBd05qWXlaVE5sTjJGa05qVm1OekEyTm1NMVpUUXhOMlV6TURNd1pUVVNDeElIRU16cWxaZTlHQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
       font-family: 'Baloo 2', 'Nunito', ui-rounded, system-ui, sans-serif;
@@ -979,6 +979,7 @@
       bambooSub: 'mixed',
       frogSub: 'mixed',
       memorySub: 'eq',
+      shapeSub: 'all',
       introSpoken: false,
       cur: null,
       parentGateOpen: false,
@@ -1266,7 +1267,22 @@
     /* =========================================================================
        8. GAMEPLAY SHELL & SESSION FLOW (INTRO SPOKEN ONCE PER SESSION)
        ========================================================================= */
+    let homeScrollY = 0;
+    function saveHomeScroll() {
+      if (S.view === 'home') {
+        homeScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      }
+    }
+    function restoreScroll(y) {
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => {
+        window.scrollTo(0, y);
+        setTimeout(() => { if (S.view === 'home' || y > 0) window.scrollTo(0, y); }, 40);
+      });
+    }
+
     function startSession(cfg) {
+      saveHomeScroll();
       clearLoops();
       Voice.stop();
       S.introSpoken = false; // Chỉ đọc hướng dẫn ĐÚNG 1 LẦN ở Vòng 1
@@ -1274,9 +1290,10 @@
       S.cur = {
         key: cfg.key, eng: cfg.eng, mode: cfg.mode || '', skill: cfg.skill || 'addSub10',
         title: cfg.title, round: 0, total: cfg.rounds || 5, firstTry: 0,
-        wrongNow: false, combo: 0, locked: false, done: false
+        wrongNow: false, combo: 0, locked: false, done: false, usedShapes: []
       };
       renderApp();
+      window.scrollTo(0, 0);
     }
 
     function renderPlayShell() {
@@ -2252,16 +2269,154 @@
 
     function engShape() {
       const vi = S.lang === 'vi';
-      const sh = [
-        { id: 'sq', vi: 'Hình vuông', en: 'Square', svg: '<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="18" y="18" width="64" height="64" rx="4" fill="#38BDF8" stroke="#0369A1" stroke-width="5"/></svg>' },
-        { id: 'ci', vi: 'Hình tròn', en: 'Circle', svg: '<svg viewBox="0 0 100 100" class="w-24 h-24"><circle cx="50" cy="50" r="34" fill="#F472B6" stroke="#BE185D" stroke-width="5"/></svg>' },
-        { id: 'tr', vi: 'Hình tam giác', en: 'Triangle', svg: '<svg viewBox="0 0 100 100" class="w-24 h-24"><polygon points="50,14 86,82 14,82" fill="#FACC15" stroke="#B45309" stroke-width="5"/></svg>' },
-        { id: 'cu', vi: 'Khối lập phương', en: 'Cube 3D', svg: '<svg viewBox="0 0 100 100" class="w-24 h-24"><polygon points="50,12 84,30 50,48 16,30" fill="#A78BFA" stroke="#5B21B6" stroke-width="4"/><polygon points="16,30 50,48 50,86 16,68" fill="#8B5CF6" stroke="#5B21B6" stroke-width="4"/><polygon points="84,30 50,48 50,86 84,68" fill="#7C3AED" stroke="#5B21B6" stroke-width="4"/></svg>' }
+      const SHAPES = [
+        // === 8 HÌNH PHẲNG 2D ===
+        { id: 'sq', dim: '2d', vi: 'Hình vuông', en: 'Square',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <rect x="24" y="24" width="72" height="72" rx="5" fill="#38BDF8" stroke="#0369A1" stroke-width="5"/>
+            <path d="M32,34 L62,34" stroke="#E0F2FE" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+          </svg>` },
+        { id: 'rect', dim: '2d', vi: 'Hình chữ nhật', en: 'Rectangle',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <rect x="12" y="34" width="96" height="52" rx="5" fill="#34D399" stroke="#047857" stroke-width="5"/>
+            <path d="M22,44 L66,44" stroke="#D1FAE5" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+          </svg>` },
+        { id: 'ci', dim: '2d', vi: 'Hình tròn', en: 'Circle',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <circle cx="60" cy="60" r="40" fill="#F472B6" stroke="#BE185D" stroke-width="5"/>
+            <path d="M36,42 A28,28 0 0,1 58,30" stroke="#FCE7F3" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.75"/>
+          </svg>` },
+        { id: 'ellipse', dim: '2d', vi: 'Hình Elipse', en: 'Ellipse',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <ellipse cx="60" cy="60" rx="48" ry="29" fill="#FB923C" stroke="#C2410C" stroke-width="5"/>
+            <path d="M30,48 Q46,38 66,39" stroke="#FFEDD5" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+          </svg>` },
+        { id: 'tr', dim: '2d', vi: 'Hình tam giác', en: 'Triangle',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="60,18 104,96 16,96" fill="#FACC15" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/>
+          </svg>` },
+        { id: 'para', dim: '2d', vi: 'Hình bình hành', en: 'Parallelogram',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="36,30 108,30 84,90 12,90" fill="#2DD4BF" stroke="#0F766E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M44,40 L84,40" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+          </svg>` },
+        { id: 'star', dim: '2d', vi: 'Hình ngôi sao', en: 'Star',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="60,12 73,41 105,45 81,67 87,99 60,83 33,99 39,67 15,45 47,41" fill="#FDE047" stroke="#CA8A04" stroke-width="5" stroke-linejoin="round"/>
+          </svg>` },
+        { id: 'heart', dim: '2d', vi: 'Hình trái tim', en: 'Heart',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <path d="M60,99 C60,99 16,71 16,43 C16,26 29,16 43,16 C52,16 57,22 60,29 C63,22 68,16 77,16 C91,16 104,26 104,43 C104,71 60,99 60,99 Z" fill="#F43F5E" stroke="#9F1239" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M30,42 C30,33 36,27 43,27" stroke="#FFE4E6" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+          </svg>` },
+
+        // === 7 HÌNH KHỐI 3D ===
+        { id: 'cu', dim: '3d', vi: 'Khối lập phương', en: 'Cube (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="60,16 100,36 60,56 20,36" fill="#C4B5FD" stroke="#5B21B6" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="20,36 60,56 60,102 20,82" fill="#8B5CF6" stroke="#5B21B6" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="100,36 60,56 60,102 100,82" fill="#6D28D9" stroke="#5B21B6" stroke-width="4" stroke-linejoin="round"/>
+          </svg>` },
+        { id: 'sphere', dim: '3d', vi: 'Khối hình cầu', en: 'Sphere (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <defs>
+              <radialGradient id="shSphereG" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#E0F2FE"/>
+                <stop offset="42%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#075985"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="60" cy="105" rx="28" ry="6" fill="#94A3B8" opacity="0.35"/>
+            <circle cx="60" cy="58" r="40" fill="url(#shSphereG)" stroke="#0C4A6E" stroke-width="4"/>
+            <path d="M20,58 A40,13 0 0,0 100,58" fill="none" stroke="#E0F2FE" stroke-width="2.5" opacity="0.8"/>
+            <path d="M20,58 A40,13 0 0,1 100,58" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-dasharray="4,4" opacity="0.7"/>
+            <ellipse cx="44" cy="39" rx="9" ry="5.5" transform="rotate(-28 44 39)" fill="#FFFFFF" opacity="0.72"/>
+          </svg>` },
+        { id: 'prism', dim: '3d', vi: 'Khối hình lăng trụ', en: 'Triangular Prism (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="24,28 96,28 60,48" fill="#99F6E4" stroke="#0F766E" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="24,28 60,48 60,104 24,84" fill="#2DD4BF" stroke="#0F766E" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="96,28 60,48 60,104 96,84" fill="#0D9488" stroke="#0F766E" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="24" y1="84" x2="96" y2="84" stroke="#134E4A" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.7"/>
+          </svg>` },
+        { id: 'cone', dim: '3d', vi: 'Khối hình nón', en: 'Cone (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <defs>
+              <linearGradient id="shConeG" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="48%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <path d="M60,14 L20,92 A40,14 0 0,0 100,92 Z" fill="url(#shConeG)" stroke="#92400E" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M20,92 A40,14 0 0,1 100,92" fill="none" stroke="#78350F" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.7"/>
+            <line x1="56" y1="30" x2="36" y2="84" stroke="#FEF3C7" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+          </svg>` },
+        { id: 'frustum_cone', dim: '3d', vi: 'Khối hình nón cụt', en: 'Truncated Cone (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <defs>
+              <linearGradient id="shFConeG" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FBCFE8"/>
+                <stop offset="48%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#9D174D"/>
+              </linearGradient>
+            </defs>
+            <path d="M38,30 L18,92 A42,14 0 0,0 102,92 L82,30 Z" fill="url(#shFConeG)" stroke="#831843" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="30" rx="22" ry="8.5" fill="#F9A8D4" stroke="#831843" stroke-width="4"/>
+            <path d="M18,92 A42,14 0 0,1 102,92" fill="none" stroke="#831843" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.7"/>
+          </svg>` },
+        { id: 'pyramid', dim: '3d', vi: 'Khối hình chóp', en: 'Pyramid (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="60,14 18,86 56,104" fill="#FB923C" stroke="#9A3412" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="60,14 56,104 102,82" fill="#EA580C" stroke="#9A3412" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="60" y1="14" x2="64" y2="66" stroke="#7C2D12" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+            <line x1="18" y1="86" x2="64" y2="66" stroke="#7C2D12" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+            <line x1="102" y1="82" x2="64" y2="66" stroke="#7C2D12" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+          </svg>` },
+        { id: 'frustum_pyr', dim: '3d', vi: 'Khối hình chóp cụt', en: 'Truncated Pyramid (3D)',
+          svg: `<svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-36 sm:h-36">
+            <polygon points="36,34 62,24 84,32 58,44" fill="#BEF264" stroke="#3F6212" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="36,34 58,44 56,104 16,86" fill="#84CC16" stroke="#3F6212" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="58,44 84,32 104,82 56,104" fill="#65A30D" stroke="#3F6212" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="62" y1="24" x2="64" y2="66" stroke="#365314" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+            <line x1="16" y1="86" x2="64" y2="66" stroke="#365314" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+            <line x1="104" y1="82" x2="64" y2="66" stroke="#365314" stroke-width="2.5" stroke-dasharray="4,4" opacity="0.65"/>
+          </svg>` }
       ];
-      const tgt = sh[Math.floor(Math.random() * sh.length)];
+
+      const pool = S.shapeSub === '2d'
+        ? SHAPES.filter(s => s.dim === '2d')
+        : (S.shapeSub === '3d' ? SHAPES.filter(s => s.dim === '3d') : SHAPES);
+
+      if (!S.cur.usedShapes) S.cur.usedShapes = [];
+      let avail = pool.filter(s => !S.cur.usedShapes.includes(s.id));
+      if (!avail.length) { S.cur.usedShapes = []; avail = pool; }
+      const tgt = avail[Math.floor(Math.random() * avail.length)];
+      S.cur.usedShapes.push(tgt.id);
+
+      const sameDim = pool.filter(s => s.id !== tgt.id && s.dim === tgt.dim).sort(() => Math.random() - 0.5);
+      const diffDim = pool.filter(s => s.id !== tgt.id && s.dim !== tgt.dim).sort(() => Math.random() - 0.5);
+      const distractors = [...sameDim.slice(0, 2), ...diffDim, ...sameDim.slice(2)].slice(0, 3);
+      const choices = [tgt, ...distractors].sort(() => Math.random() - 0.5);
+
       setPrompt(vi ? 'Đây là hình gì nha con?' : 'What shape is this?', 'inst_shape');
-      document.getElementById('eng-root').innerHTML = `<div class="bg-white border-2 border-emerald-300 rounded-3xl p-5 mb-4">${tgt.svg}</div>
-        <div class="grid grid-cols-2 gap-3 w-full max-w-md">${sh.sort(() => Math.random() - 0.5).map(s => `<button onclick="${s.id === tgt.id ? 'App.rw()' : 'App.rx(this)'}" class="btn-3d py-3.5 rounded-2xl bg-emerald-100 border-2 border-emerald-400 font-extrabold text-lg text-emerald-950">${s[S.lang]}</button>`).join('')}</div>`;
+
+      const tabs = [
+        ['all', vi ? '🎲 Tất cả (15)' : '🎲 All (15)'],
+        ['2d',  vi ? '📐 Hình phẳng 2D (8)' : '📐 2D Shapes (8)'],
+        ['3d',  vi ? '🧊 Hình khối 3D (7)' : '🧊 3D Solids (7)']
+      ];
+
+      document.getElementById('eng-root').innerHTML = `
+        <div class="w-full max-w-lg flex flex-col items-center space-y-4">
+          <div class="flex flex-wrap justify-center gap-2">
+            ${tabs.map(([k, lbl]) => `<button onclick="App.setSub('shapeSub','${k}')" class="btn-3d btn-sm px-3 py-1.5 rounded-2xl border-2 font-bold text-xs sm:text-sm ${S.shapeSub === k ? 'bg-emerald-600 border-emerald-800 text-white' : 'bg-white border-emerald-200 text-emerald-900'}">${lbl}</button>`).join('')}
+          </div>
+          <div class="bg-white border-2 border-emerald-300 rounded-3xl p-5 shadow-sm flex items-center justify-center">${tgt.svg}</div>
+          <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+            ${choices.map(s => `<button onclick="${s.id === tgt.id ? 'App.rw()' : 'App.rx(this)'}" class="btn-3d py-3.5 px-2 rounded-2xl bg-emerald-100 border-2 border-emerald-400 font-extrabold text-base sm:text-lg text-emerald-950 leading-tight">${s[S.lang]}</button>`).join('')}
+          </div>
+        </div>`;
     }
 
     function engMeasure() {
@@ -3157,10 +3312,40 @@
        12. GLOBAL ACTIONS CONTROLLER
        ========================================================================= */
     window.App = {
-      goHome() { SFX.pop(); Voice.stop(); clearLoops(); S.view = 'home'; renderApp(); },
-      goTree() { SFX.pop(); Voice.stop(); clearLoops(); S.view = 'tree'; renderApp(); },
-      toggleLang() { SFX.pop(); Voice.stop(); S.lang = S.lang === 'vi' ? 'en' : 'vi'; saveState(); renderApp(); },
-      toggleVoice() { S.voiceOn = !S.voiceOn; saveState(); renderApp(); if (S.voiceOn && S.lang === 'vi') Voice.playClip('khen_2', { remember: false }); else Voice.stop(); },
+      goHome() {
+        SFX.pop(); Voice.stop(); clearLoops();
+        const wasHome = S.view === 'home';
+        S.view = 'home';
+        renderApp();
+        if (wasHome) {
+          homeScrollY = 0;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          restoreScroll(homeScrollY);
+        }
+      },
+      goTree() {
+        saveHomeScroll();
+        SFX.pop(); Voice.stop(); clearLoops();
+        S.view = 'tree';
+        renderApp();
+        window.scrollTo(0, 0);
+      },
+      toggleLang() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        SFX.pop(); Voice.stop();
+        S.lang = S.lang === 'vi' ? 'en' : 'vi';
+        saveState(); renderApp();
+        restoreScroll(y);
+      },
+      toggleVoice() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        S.voiceOn = !S.voiceOn;
+        saveState(); renderApp();
+        restoreScroll(y);
+        if (S.voiceOn && S.lang === 'vi') Voice.playClip('khen_2', { remember: false });
+        else Voice.stop();
+      },
       setFilter(k) { SFX.pop(); S.hubFilter = k; renderHome(); },
       setIsland(i) { SFX.pop(); S.islandTab = i; renderHome(); },
       lockedTap() { SFX.wrong(); },
@@ -3198,7 +3383,7 @@
           });
         }
         if (!S.equipped.includes(id)) S.equipped.push(id);
-        saveState(); SFX.fanfare(); launchConfetti(35); renderApp();
+        const _y = window.scrollY || document.documentElement.scrollTop || 0; saveState(); SFX.fanfare(); launchConfetti(35); renderApp(); restoreScroll(_y);
       },
       eqItem(id) {
         SFX.pop();
