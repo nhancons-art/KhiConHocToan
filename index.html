@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=GjbAbdiAjVCczgPKlvmRJtinta2RyF-W_vhs_l34A3jj0TCzUi-K1V63WsCLwaDEMFrywPTfT5cl6vVHyKC14g1HMbENUe7wNE5EP-U2Jc4TH-LBh-bbNsECjqOuS5eTnJ2pStaHB_P3q5mSAFuk2s1WB1AA3JRKG4h0rumxw3sTVPGrTcNctuJXV7DRS9x539FovsVTSf0w9UpV03V2rkhPPfxNdNYX4jqCgBz86Lg1XeMaECv8qhE-8uYU0qkx7LTBdhBzwYy08Gu59Os8d8cc64t1Rjs_ZQKa42sOYvicK8ckBesSgEW-u0svxbT3" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM016ZGhZV0psWXpGa1pUZ3pNbVV4TURBd05qWXlaVEV4WlRrMVkyUTVPVEEyTmpNNE4yUmlPVGd4WVdJeU16VVNDeElIRU16cWxaZTlHQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
       font-family: 'Baloo 2', 'Nunito', ui-rounded, system-ui, sans-serif;
@@ -715,10 +715,10 @@
         </g>` },
       { id: 'coral_pink', cat: 'decor', cost: 15, layer: 'front', vi: 'San Hô Quạt Hồng', en: 'Pink Fan Coral',
         preview: `<path d="M50,88 Q50,52 18,30 M50,88 Q46,48 36,16 M50,88 Q52,48 56,14 M50,88 Q58,52 74,22 M50,88 Q62,56 84,38" stroke="#EC4899" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M24,42 Q50,32 78,44 M32,28 Q52,20 70,30" stroke="#F9A8D4" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
-        svg: `<g class="aqua-sway" style="transform-origin:755px 395px;animation-delay:-2s" transform="translate(705,305)">
+        svg: `<g transform="translate(705,305)"><g class="aqua-sway" style="transform-origin:50px 88px;animation-delay:-2s">
           <path d="M50,88 Q46,52 14,30 M50,88 Q44,48 32,14 M50,88 Q52,46 56,12 M50,88 Q60,50 76,22 M50,88 Q64,58 88,40" stroke="#EC4899" stroke-width="6" stroke-linecap="round" fill="none"/>
           <path d="M20,46 Q50,34 80,48 M28,30 Q52,20 72,32 M38,18 Q54,14 66,22" stroke="#F9A8D4" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        </g>` },
+        </g></g>` },
       { id: 'coral_brain', cat: 'decor', cost: 18, layer: 'back', vi: 'San Hô Não Vàng Tím', en: 'Brain & Tube Coral',
         preview: `<rect x="58" y="34" width="12" height="50" rx="6" fill="#A855F7" stroke="#7E22CE" stroke-width="2"/><ellipse cx="64" cy="34" rx="6" ry="3.5" fill="#E9D5FF"/><rect x="72" y="48" width="11" height="36" rx="5.5" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/><ellipse cx="77.5" cy="48" rx="5.5" ry="3" fill="#F3E8FF"/><path d="M14,84 Q14,42 42,42 Q66,42 66,84 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/><path d="M24,74 Q32,58 42,66 T56,64 M26,56 Q40,48 52,56" stroke="#EA580C" stroke-width="3" fill="none" stroke-linecap="round"/>`,
         svg: `<g transform="translate(522,306)">
@@ -741,196 +741,176 @@
       // === CÁ & ĐỘNG VẬT BIỂN LỚN (BIG) ===
       { id: 'shark', cat: 'big', cost: 40, layer: 'swim', vi: 'Cá Mập', en: 'Friendly Shark',
         preview: `<path d="M14,54 Q32,28 66,38 Q84,44 90,54 Q80,68 50,68 Q26,68 14,54 Z" fill="#64748B"/><path d="M22,56 Q48,70 84,56 Q72,68 48,68 Q30,68 22,56 Z" fill="#F1F5F9"/><polygon points="44,35 55,14 63,38" fill="#64748B"/><polygon points="16,54 4,38 10,54 4,70" fill="#475569"/><circle cx="74" cy="48" r="3.5" fill="#0F172A"/><circle cx="75" cy="47" r="1.2" fill="#FFF"/><path d="M68,58 Q75,62 82,58" stroke="#0F172A" stroke-width="2" fill="none"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:9s"><g transform="translate(80,52) scale(1.15)">
-          <path d="M14,54 Q32,28 66,38 Q84,44 92,54 Q80,68 50,68 Q26,68 14,54 Z" fill="#64748B" stroke="#334155" stroke-width="2"/>
-          <path d="M24,57 Q50,68 85,57 Q72,68 48,68 Q30,68 24,57 Z" fill="#F8FAFC"/>
-          <polygon points="44,35 56,14 64,38" fill="#64748B" stroke="#334155" stroke-width="2"/>
-          <polygon points="42,62 32,76 52,65" fill="#64748B"/>
-          <polygon points="16,54 2,36 10,54 2,72" fill="#475569"/>
-          <path d="M58,48 L58,56 M63,48 L63,56" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="76" cy="48" r="3.5" fill="#0F172A"/><circle cx="77.2" cy="46.8" r="1.3" fill="#FFF"/>
-          <path d="M68,58 L72,61 L76,58 L80,61 L84,58" stroke="#0F172A" stroke-width="1.8" fill="none"/>
-        </g></g>` },
+        svg: `<path d="M14,54 Q32,28 66,38 Q84,44 92,54 Q80,68 50,68 Q26,68 14,54 Z" fill="#64748B" stroke="#334155" stroke-width="2" />
+          <path d="M24,57 Q50,68 85,57 Q72,68 48,68 Q30,68 24,57 Z" fill="#F8FAFC" />
+          <polygon points="44,35 56,14 64,38" fill="#64748B" stroke="#334155" stroke-width="2" />
+          <polygon points="42,62 32,76 52,65" fill="#64748B" />
+          <polygon points="16,54 2,36 10,54 2,72" fill="#475569" />
+          <path d="M58,48 L58,56 M63,48 L63,56" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="76" cy="48" r="3.5" fill="#0F172A" /><circle cx="77.2" cy="46.8" r="1.3" fill="#FFF" />
+          <path d="M68,58 L72,61 L76,58 L80,61 L84,58" stroke="#0F172A" stroke-width="1.8" fill="none" />
+        ` },
       { id: 'dolphin', cat: 'big', cost: 35, layer: 'swim', vi: 'Cá Heo', en: 'Dolphin',
         preview: `<path d="M14,58 Q30,26 64,36 Q80,42 92,50 Q80,54 74,56 Q56,68 28,62 Z" fill="#38BDF8"/><path d="M30,58 Q54,66 76,54 Q62,64 36,62 Z" fill="#E0F2FE"/><path d="M46,34 Q52,18 60,36 Z" fill="#0284C7"/><polygon points="16,58 4,46 11,58 6,72" fill="#0284C7"/><circle cx="72" cy="45" r="3" fill="#0F172A"/><circle cx="73" cy="44" r="1" fill="#FFF"/><path d="M74,51 Q80,54 85,51" stroke="#0369A1" stroke-width="2" fill="none"/>`,
-        svg: `<g class="aqua-swim-rl" style="animation-duration:8s"><g transform="translate(560,36) scale(1.08)">
-          <path d="M14,58 Q30,26 64,36 Q80,42 94,50 Q80,54 74,56 Q56,68 28,62 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
-          <path d="M30,58 Q54,66 76,54 Q62,64 36,62 Z" fill="#E0F2FE"/>
-          <path d="M46,34 Q52,16 60,36 Z" fill="#0284C7"/>
-          <path d="M48,58 Q40,74 58,62 Z" fill="#0284C7"/>
-          <polygon points="16,58 4,46 11,58 6,72" fill="#0284C7"/>
-          <circle cx="72" cy="45" r="3.2" fill="#0F172A"/><circle cx="73" cy="44" r="1.2" fill="#FFF"/>
-          <path d="M74,51 Q81,55 87,51" stroke="#0369A1" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g></g>` },
+        svg: `<path d="M14,58 Q30,26 64,36 Q80,42 94,50 Q80,54 74,56 Q56,68 28,62 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2" />
+          <path d="M30,58 Q54,66 76,54 Q62,64 36,62 Z" fill="#E0F2FE" />
+          <path d="M46,34 Q52,16 60,36 Z" fill="#0284C7" />
+          <path d="M48,58 Q40,74 58,62 Z" fill="#0284C7" />
+          <polygon points="16,58 4,46 11,58 6,72" fill="#0284C7" />
+          <circle cx="72" cy="45" r="3.2" fill="#0F172A" /><circle cx="73" cy="44" r="1.2" fill="#FFF" />
+          <path d="M74,51 Q81,55 87,51" stroke="#0369A1" stroke-width="2" fill="none" stroke-linecap="round" />
+        ` },
       { id: 'orca', cat: 'big', cost: 45, layer: 'swim', vi: 'Cá Voi Sát Thủ', en: 'Orca Whale',
         preview: `<path d="M12,56 Q28,24 68,36 Q88,44 90,58 Q76,72 44,68 Q24,66 12,56 Z" fill="#0F172A"/><ellipse cx="73" cy="46" rx="7" ry="4" transform="rotate(-15 73 46)" fill="#FFF"/><path d="M28,60 Q54,72 86,59 Q72,70 46,68 Z" fill="#FFF"/><polygon points="44,33 50,12 59,36" fill="#0F172A"/><polygon points="14,56 2,42 9,56 3,70" fill="#1E293B"/><circle cx="74" cy="52" r="2.6" fill="#FFF"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:10.5s;animation-delay:-3s"><g transform="translate(275,26) scale(1.18)">
-          <path d="M12,56 Q28,24 68,36 Q88,44 90,58 Q76,72 44,68 Q24,66 12,56 Z" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-          <ellipse cx="72" cy="45" rx="7.5" ry="4" transform="rotate(-15 72 45)" fill="#FFF"/>
-          <path d="M28,60 Q54,72 86,59 Q72,70 46,68 Z" fill="#FFF"/>
-          <polygon points="44,33 50,10 60,36" fill="#0F172A"/>
-          <ellipse cx="52" cy="66" rx="10" ry="5" transform="rotate(24 52 66)" fill="#0F172A"/>
-          <polygon points="14,56 2,42 9,56 3,70" fill="#1E293B"/>
-          <circle cx="77" cy="53" r="2.2" fill="#FFF"/>
-        </g></g>` },
+        svg: `<path d="M12,56 Q28,24 68,36 Q88,44 90,58 Q76,72 44,68 Q24,66 12,56 Z" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+          <ellipse cx="72" cy="45" rx="7.5" ry="4" transform="rotate(-15 72 45)" fill="#FFF" />
+          <path d="M28,60 Q54,72 86,59 Q72,70 46,68 Z" fill="#FFF" />
+          <polygon points="44,33 50,10 60,36" fill="#0F172A" />
+          <ellipse cx="52" cy="66" rx="10" ry="5" transform="rotate(24 52 66)" fill="#0F172A" />
+          <polygon points="14,56 2,42 9,56 3,70" fill="#1E293B" />
+          <circle cx="77" cy="53" r="2.2" fill="#FFF" />
+        ` },
       { id: 'manta', cat: 'big', cost: 35, layer: 'swim', vi: 'Cá Đuối', en: 'Manta Ray',
         preview: `<path d="M50,20 Q82,42 92,50 Q70,62 50,74 Q30,62 8,50 Q18,42 50,20 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/><path d="M50,28 Q68,46 50,68 Q32,46 50,28 Z" fill="#93C5FD" opacity="0.6"/><path d="M50,74 Q52,86 64,94" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="42" cy="36" r="2.8" fill="#0F172A"/><circle cx="58" cy="36" r="2.8" fill="#0F172A"/>`,
-        svg: `<g class="aqua-swim-rl" style="animation-duration:11s;animation-delay:-2s"><g transform="translate(650,115) rotate(-12) scale(1.05)">
-          <path d="M50,20 Q84,42 94,50 Q70,62 50,74 Q30,62 6,50 Q16,42 50,20 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/>
-          <path d="M50,28 Q68,46 50,68 Q32,46 50,28 Z" fill="#BFDBFE" opacity="0.55"/>
-          <path d="M50,74 Q52,90 68,98" stroke="#1E40AF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-          <circle cx="41" cy="36" r="2.8" fill="#0F172A"/><circle cx="59" cy="36" r="2.8" fill="#0F172A"/>
-          <path d="M45,44 Q50,48 55,44" stroke="#1E3A8A" stroke-width="2" fill="none"/>
-        </g></g>` },
+        svg: `<path d="M50,20 Q84,42 94,50 Q70,62 50,74 Q30,62 6,50 Q16,42 50,20 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5" />
+          <path d="M50,28 Q68,46 50,68 Q32,46 50,28 Z" fill="#BFDBFE" opacity="0.55" />
+          <path d="M50,74 Q52,90 68,98" stroke="#1E40AF" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <circle cx="41" cy="36" r="2.8" fill="#0F172A" /><circle cx="59" cy="36" r="2.8" fill="#0F172A" />
+          <path d="M45,44 Q50,48 55,44" stroke="#1E3A8A" stroke-width="2" fill="none" />
+        ` },
       { id: 'swordfish', cat: 'big', cost: 35, layer: 'swim', vi: 'Cá Kiếm', en: 'Swordfish',
         preview: `<path d="M18,54 Q36,36 66,46 L96,49 L66,56 Q38,68 18,54 Z" fill="#0284C7"/><path d="M36,42 Q50,16 62,45 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><polygon points="20,54 6,38 13,54 6,70" fill="#0369A1"/><path d="M28,58 Q48,65 66,55" stroke="#E0F2FE" stroke-width="4" fill="none"/><circle cx="64" cy="49" r="3" fill="#0F172A"/><circle cx="65" cy="48" r="1" fill="#FFF"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:7.5s;animation-delay:-1s"><g transform="translate(465,112) scale(1.05)">
-          <path d="M18,54 Q36,36 66,46 L98,49 L66,56 Q38,68 18,54 Z" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
-          <path d="M34,42 Q48,14 62,45 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
-          <polygon points="20,54 6,38 13,54 6,70" fill="#0369A1"/>
-          <path d="M28,58 Q48,65 66,55" stroke="#E0F2FE" stroke-width="4" fill="none"/>
-          <circle cx="63" cy="49" r="3" fill="#0F172A"/><circle cx="64" cy="48" r="1" fill="#FFF"/>
-        </g></g>` },
+        svg: `<path d="M18,54 Q36,36 66,46 L98,49 L66,56 Q38,68 18,54 Z" fill="#0284C7" stroke="#0C4A6E" stroke-width="2" />
+          <path d="M34,42 Q48,14 62,45 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2" />
+          <polygon points="20,54 6,38 13,54 6,70" fill="#0369A1" />
+          <path d="M28,58 Q48,65 66,55" stroke="#E0F2FE" stroke-width="4" fill="none" />
+          <circle cx="63" cy="49" r="3" fill="#0F172A" /><circle cx="64" cy="48" r="1" fill="#FFF" />
+        ` },
       { id: 'turtle', cat: 'big', cost: 30, layer: 'swim', vi: 'Rùa Biển', en: 'Sea Turtle',
         preview: `<ellipse cx="48" cy="54" rx="26" ry="18" fill="#15803D" stroke="#14532D" stroke-width="2.5"/><path d="M34,46 L48,40 L62,46 L60,60 L48,66 L36,60 Z" fill="#22C55E" stroke="#14532D" stroke-width="1.8"/><circle cx="80" cy="48" r="11" fill="#4ADE80" stroke="#15803D" stroke-width="2"/><ellipse cx="62" cy="70" rx="11" ry="6" transform="rotate(30 62 70)" fill="#4ADE80" stroke="#15803D" stroke-width="2"/><ellipse cx="32" cy="70" rx="9" ry="5" transform="rotate(-20 32 70)" fill="#4ADE80" stroke="#15803D" stroke-width="2"/><circle cx="84" cy="45" r="2.6" fill="#0F172A"/><path d="M81,53 Q86,55 89,52" stroke="#14532D" stroke-width="2" fill="none"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:12s;animation-delay:-4s"><g transform="translate(155,155) scale(1.02)">
-          <ellipse cx="48" cy="54" rx="26" ry="18" fill="#15803D" stroke="#14532D" stroke-width="2.5"/>
-          <path d="M34,46 L48,40 L62,46 L60,60 L48,66 L36,60 Z" fill="#22C55E" stroke="#14532D" stroke-width="1.8"/>
-          <circle cx="80" cy="48" r="11" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
-          <ellipse cx="62" cy="70" rx="12" ry="6" transform="rotate(30 62 70)" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
-          <ellipse cx="30" cy="69" rx="9" ry="5" transform="rotate(-20 30 69)" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
-          <circle cx="84" cy="45" r="2.6" fill="#0F172A"/><circle cx="85" cy="44" r="0.9" fill="#FFF"/>
-          <path d="M81,53 Q86,55 89,52" stroke="#14532D" stroke-width="2" fill="none"/>
-        </g></g>` },
+        svg: `<ellipse cx="48" cy="54" rx="26" ry="18" fill="#15803D" stroke="#14532D" stroke-width="2.5" />
+          <path d="M34,46 L48,40 L62,46 L60,60 L48,66 L36,60 Z" fill="#22C55E" stroke="#14532D" stroke-width="1.8" />
+          <circle cx="80" cy="48" r="11" fill="#4ADE80" stroke="#15803D" stroke-width="2" />
+          <ellipse cx="62" cy="70" rx="12" ry="6" transform="rotate(30 62 70)" fill="#4ADE80" stroke="#15803D" stroke-width="2" />
+          <ellipse cx="30" cy="69" rx="9" ry="5" transform="rotate(-20 30 69)" fill="#4ADE80" stroke="#15803D" stroke-width="2" />
+          <circle cx="84" cy="45" r="2.6" fill="#0F172A" /><circle cx="85" cy="44" r="0.9" fill="#FFF" />
+          <path d="M81,53 Q86,55 89,52" stroke="#14532D" stroke-width="2" fill="none" />
+        ` },
       { id: 'seal', cat: 'big', cost: 30, layer: 'swim', vi: 'Hải Cẩu', en: 'Cute Seal',
         preview: `<path d="M18,66 Q30,36 60,34 Q78,34 80,50 Q80,68 48,72 Q26,74 18,66 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5"/><circle cx="70" cy="44" r="13" fill="#CBD5E1"/><ellipse cx="75" cy="50" rx="7" ry="4.5" fill="#F8FAFC"/><circle cx="75" cy="48" r="2.5" fill="#0F172A"/><circle cx="67" cy="42" r="2.8" fill="#0F172A"/><circle cx="40" cy="52" r="3" fill="#94A3B8"/><circle cx="48" cy="58" r="2.5" fill="#94A3B8"/><path d="M80,50 L90,48 M80,52 L90,54" stroke="#475569" stroke-width="1.5"/>`,
-        svg: `<g class="aqua-swim-rl" style="animation-duration:9.5s;animation-delay:-5s"><g transform="translate(595,210) scale(0.95)">
-          <path d="M16,66 Q30,36 60,34 Q78,34 80,50 Q80,68 48,72 Q26,74 16,66 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5"/>
-          <circle cx="70" cy="44" r="13" fill="#CBD5E1"/><ellipse cx="75" cy="50" rx="7" ry="4.5" fill="#F8FAFC"/>
-          <circle cx="75" cy="48" r="2.5" fill="#0F172A"/><circle cx="67" cy="42" r="2.8" fill="#0F172A"/><circle cx="68" cy="41" r="1" fill="#FFF"/>
-          <circle cx="38" cy="52" r="3.5" fill="#94A3B8"/><circle cx="48" cy="58" r="3" fill="#94A3B8"/>
-          <path d="M80,50 L91,48 M80,52 L91,54" stroke="#475569" stroke-width="1.6"/>
-        </g></g>` },
+        svg: `<path d="M16,66 Q30,36 60,34 Q78,34 80,50 Q80,68 48,72 Q26,74 16,66 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5" />
+          <circle cx="70" cy="44" r="13" fill="#CBD5E1" /><ellipse cx="75" cy="50" rx="7" ry="4.5" fill="#F8FAFC" />
+          <circle cx="75" cy="48" r="2.5" fill="#0F172A" /><circle cx="67" cy="42" r="2.8" fill="#0F172A" /><circle cx="68" cy="41" r="1" fill="#FFF" />
+          <circle cx="38" cy="52" r="3.5" fill="#94A3B8" /><circle cx="48" cy="58" r="3" fill="#94A3B8" />
+          <path d="M80,50 L91,48 M80,52 L91,54" stroke="#475569" stroke-width="1.6" />
+        ` },
       { id: 'sealion', cat: 'big', cost: 30, layer: 'swim', vi: 'Sư Tử Biển', en: 'Sea Lion',
         preview: `<path d="M14,68 Q28,42 56,36 Q72,22 80,34 Q82,50 64,66 Q40,76 14,68 Z" fill="#B45309" stroke="#78350F" stroke-width="2.5"/><circle cx="74" cy="36" r="11" fill="#B45309"/><ellipse cx="81" cy="40" rx="6" ry="4" fill="#FDE68A"/><circle cx="84" cy="38" r="2.2" fill="#0F172A"/><circle cx="72" cy="33" r="2.5" fill="#0F172A"/><ellipse cx="52" cy="68" rx="14" ry="5" transform="rotate(20 52 68)" fill="#92400E"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:10s;animation-delay:-2s"><g transform="translate(260,235) scale(0.95)">
-          <path d="M14,68 Q28,42 56,36 Q72,22 80,34 Q82,50 64,66 Q40,76 14,68 Z" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
-          <circle cx="74" cy="36" r="11" fill="#B45309"/><ellipse cx="81" cy="40" rx="6" ry="4" fill="#FDE68A"/>
-          <circle cx="84" cy="38" r="2.2" fill="#0F172A"/><circle cx="72" cy="33" r="2.6" fill="#0F172A"/><circle cx="73" cy="32" r="0.9" fill="#FFF"/>
-          <ellipse cx="52" cy="68" rx="14" ry="5" transform="rotate(20 52 68)" fill="#92400E"/>
-        </g></g>` },
+        svg: `<path d="M14,68 Q28,42 56,36 Q72,22 80,34 Q82,50 64,66 Q40,76 14,68 Z" fill="#B45309" stroke="#78350F" stroke-width="2.5" />
+          <circle cx="74" cy="36" r="11" fill="#B45309" /><ellipse cx="81" cy="40" rx="6" ry="4" fill="#FDE68A" />
+          <circle cx="84" cy="38" r="2.2" fill="#0F172A" /><circle cx="72" cy="33" r="2.6" fill="#0F172A" /><circle cx="73" cy="32" r="0.9" fill="#FFF" />
+          <ellipse cx="52" cy="68" rx="14" ry="5" transform="rotate(20 52 68)" fill="#92400E" />
+        ` },
       { id: 'penguin', cat: 'big', cost: 28, layer: 'swim', vi: 'Chim Cánh Cụt', en: 'Diving Penguin',
         preview: `<ellipse cx="50" cy="54" rx="22" ry="30" fill="#1E293B"/><ellipse cx="50" cy="58" rx="15" ry="22" fill="#F8FAFC"/><circle cx="43" cy="40" r="3" fill="#0F172A"/><circle cx="57" cy="40" r="3" fill="#0F172A"/><polygon points="45,45 55,45 50,52" fill="#F97316"/><ellipse cx="26" cy="54" rx="6" ry="14" transform="rotate(22 26 54)" fill="#1E293B"/><ellipse cx="74" cy="54" rx="6" ry="14" transform="rotate(-22 74 54)" fill="#1E293B"/><ellipse cx="42" cy="84" rx="7" ry="4" fill="#F97316"/><ellipse cx="58" cy="84" rx="7" ry="4" fill="#F97316"/>`,
-        svg: `<g class="aqua-swim-rl" style="animation-duration:8.5s;animation-delay:-3.5s"><g transform="translate(740,58) rotate(-28) scale(0.82)">
-          <ellipse cx="50" cy="54" rx="22" ry="30" fill="#1E293B"/><ellipse cx="50" cy="58" rx="15" ry="22" fill="#F8FAFC"/>
-          <circle cx="43" cy="40" r="3" fill="#0F172A"/><circle cx="57" cy="40" r="3" fill="#0F172A"/>
-          <polygon points="45,45 55,45 50,52" fill="#F97316"/>
-          <ellipse cx="25" cy="54" rx="6" ry="15" transform="rotate(28 25 54)" fill="#1E293B"/>
-          <ellipse cx="75" cy="54" rx="6" ry="15" transform="rotate(-28 75 54)" fill="#1E293B"/>
-          <ellipse cx="42" cy="84" rx="7" ry="4" fill="#F97316"/><ellipse cx="58" cy="84" rx="7" ry="4" fill="#F97316"/>
-        </g></g>` },
+        svg: `<ellipse cx="50" cy="54" rx="22" ry="30" fill="#1E293B" /><ellipse cx="50" cy="58" rx="15" ry="22" fill="#F8FAFC" />
+          <circle cx="43" cy="40" r="3" fill="#0F172A" /><circle cx="57" cy="40" r="3" fill="#0F172A" />
+          <polygon points="45,45 55,45 50,52" fill="#F97316" />
+          <ellipse cx="25" cy="54" rx="6" ry="15" transform="rotate(28 25 54)" fill="#1E293B" />
+          <ellipse cx="75" cy="54" rx="6" ry="15" transform="rotate(-28 75 54)" fill="#1E293B" />
+          <ellipse cx="42" cy="84" rx="7" ry="4" fill="#F97316" /><ellipse cx="58" cy="84" rx="7" ry="4" fill="#F97316" />
+        ` },
 
       // === CÁ CẢNH, CÁ LẠ & SỨA (FISH) ===
       { id: 'clownfish', cat: 'fish', cost: 18, layer: 'swim', vi: 'Cá Hề', en: 'Clownfish',
         preview: `<ellipse cx="54" cy="52" rx="26" ry="17" fill="#F97316" stroke="#C2410C" stroke-width="2"/><polygon points="28,52 12,38 14,66" fill="#F97316" stroke="#C2410C" stroke-width="2"/><path d="M46,36 Q51,52 46,68" stroke="#FFF" stroke-width="7" fill="none"/><path d="M64,38 Q68,52 64,66" stroke="#FFF" stroke-width="6" fill="none"/><circle cx="71" cy="48" r="3" fill="#0F172A"/><circle cx="72" cy="47" r="1" fill="#FFF"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:6.5s"><g transform="translate(260,155) scale(0.75)">
-          <ellipse cx="54" cy="52" rx="26" ry="17" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
-          <polygon points="28,52 12,38 14,66" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
-          <path d="M46,36 Q51,52 46,68" stroke="#FFF" stroke-width="7" fill="none"/>
-          <path d="M64,38 Q68,52 64,66" stroke="#FFF" stroke-width="6" fill="none"/>
-          <circle cx="71" cy="48" r="3" fill="#0F172A"/><circle cx="72" cy="47" r="1" fill="#FFF"/>
-        </g></g>` },
+        svg: `<ellipse cx="54" cy="52" rx="26" ry="17" fill="#F97316" stroke="#9A3412" stroke-width="2" />
+          <polygon points="28,52 12,38 14,66" fill="#F97316" stroke="#9A3412" stroke-width="2" />
+          <path d="M46,36 Q51,52 46,68" stroke="#FFF" stroke-width="7" fill="none" />
+          <path d="M64,38 Q68,52 64,66" stroke="#FFF" stroke-width="6" fill="none" />
+          <circle cx="71" cy="48" r="3" fill="#0F172A" /><circle cx="72" cy="47" r="1" fill="#FFF" />
+        ` },
       { id: 'angelfish', cat: 'fish', cost: 20, layer: 'swim', vi: 'Cá Thần Tiên', en: 'Angelfish',
         preview: `<polygon points="50,12 82,50 50,88 22,50" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/><polygon points="24,50 10,36 12,64" fill="#38BDF8"/><path d="M44,22 L44,78 M58,28 L58,72" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/><circle cx="69" cy="46" r="3.2" fill="#0F172A"/><circle cx="70" cy="45" r="1.1" fill="#FFF"/>`,
-        svg: `<g class="aqua-swim-rl" style="animation-duration:7.8s;animation-delay:-1.5s"><g transform="translate(520,175) scale(0.82)">
-          <polygon points="50,12 82,50 50,88 22,50" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
-          <polygon points="24,50 10,36 12,64" fill="#38BDF8"/>
-          <path d="M44,22 L44,78 M58,28 L58,72" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="69" cy="46" r="3.2" fill="#0F172A"/><circle cx="70" cy="45" r="1.1" fill="#FFF"/>
-        </g></g>` },
+        svg: `<polygon points="50,12 82,50 50,88 22,50" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5" />
+          <polygon points="24,50 10,36 12,64" fill="#38BDF8" />
+          <path d="M44,22 L44,78 M58,28 L58,72" stroke="#0284C7" stroke-width="6" stroke-linecap="round" />
+          <circle cx="69" cy="46" r="3.2" fill="#0F172A" /><circle cx="70" cy="45" r="1.1" fill="#FFF" />
+        ` },
       { id: 'puffer', cat: 'fish', cost: 22, layer: 'swim', vi: 'Cá Nóc', en: 'Pufferfish',
         preview: `<circle cx="50" cy="52" r="24" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/><path d="M26,56 Q50,76 74,56 Q62,76 38,76 Z" fill="#FEF9C3"/><polygon points="24,52 10,42 12,62" fill="#F59E0B"/><path d="M50,22 L50,28 M30,30 L34,35 M70,30 L66,35 M22,48 L27,49 M78,48 L73,49 M32,74 L36,69 M68,74 L64,69" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="46" r="4.5" fill="#FFF"/><circle cx="63" cy="46" r="2.5" fill="#0F172A"/><circle cx="69" cy="56" r="3" fill="#FB7185" opacity="0.6"/>`,
-        svg: `<g class="aqua-float" style="animation-duration:3.4s"><g transform="translate(325,112) scale(0.82)">
-          <circle cx="50" cy="52" r="24" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
-          <path d="M27,57 Q50,76 73,57 Q62,75 38,75 Z" fill="#FEF9C3"/>
-          <polygon points="25,52 10,42 12,62" fill="#F59E0B"/>
-          <path d="M50,22 L50,28 M30,30 L34,35 M70,30 L66,35 M22,48 L27,49 M78,48 L73,49 M32,74 L36,69 M68,74 L64,69" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="62" cy="46" r="4.5" fill="#FFF"/><circle cx="63" cy="46" r="2.5" fill="#0F172A"/>
-          <circle cx="69" cy="56" r="3.2" fill="#FB7185" opacity="0.65"/>
-        </g></g>` },
+        svg: `<circle cx="50" cy="52" r="24" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5" />
+          <path d="M27,57 Q50,76 73,57 Q62,75 38,75 Z" fill="#FEF9C3" />
+          <polygon points="25,52 10,42 12,62" fill="#F59E0B" />
+          <path d="M50,22 L50,28 M30,30 L34,35 M70,30 L66,35 M22,48 L27,49 M78,48 L73,49 M32,74 L36,69 M68,74 L64,69" stroke="#B45309" stroke-width="3" stroke-linecap="round" />
+          <circle cx="62" cy="46" r="4.5" fill="#FFF" /><circle cx="63" cy="46" r="2.5" fill="#0F172A" />
+          <circle cx="69" cy="56" r="3.2" fill="#FB7185" opacity="0.65" />
+        ` },
       { id: 'angler', cat: 'fish', cost: 35, layer: 'swim', vi: 'Cá Lồng Đèn', en: 'Anglerfish',
         preview: `<ellipse cx="48" cy="58" rx="26" ry="20" fill="#4C1D95" stroke="#2E1065" stroke-width="2.5"/><polygon points="22,58 8,44 10,72" fill="#6D28D9"/><path d="M56,38 Q70,12 84,34" stroke="#A78BFA" stroke-width="3" fill="none"/><circle cx="84" cy="36" r="7" fill="#FEF08A"/><circle cx="84" cy="36" r="4" fill="#FACC15"/><circle cx="60" cy="50" r="4" fill="#FEF08A"/><circle cx="61" cy="50" r="2" fill="#0F172A"/><path d="M58,66 L62,61 L66,66 L70,61 L74,66" stroke="#FFF" stroke-width="2.2" fill="none"/>`,
-        svg: `<g class="aqua-swim-lr" style="animation-duration:11.5s;animation-delay:-4s"><g transform="translate(88,205) scale(0.9)">
-          <ellipse cx="48" cy="58" rx="26" ry="20" fill="#4C1D95" stroke="#2E1065" stroke-width="2.5"/>
-          <polygon points="22,58 8,44 10,72" fill="#6D28D9"/>
-          <path d="M56,38 Q70,10 85,34" stroke="#C4B5FD" stroke-width="3" fill="none"/>
-          <circle class="aqua-glow" cx="85" cy="36" r="10" fill="#FEF08A" opacity="0.65"/>
-          <circle cx="85" cy="36" r="5" fill="#FACC15"/>
-          <circle cx="60" cy="50" r="4" fill="#FEF08A"/><circle cx="61" cy="50" r="2" fill="#0F172A"/>
-          <path d="M56,66 L61,61 L65,66 L70,61 L74,66" stroke="#FFF" stroke-width="2.2" fill="none"/>
-        </g></g>` },
+        svg: `<ellipse cx="48" cy="58" rx="26" ry="20" fill="#4C1D95" stroke="#2E1065" stroke-width="2.5" />
+          <polygon points="22,58 8,44 10,72" fill="#6D28D9" />
+          <path d="M56,38 Q70,10 85,34" stroke="#C4B5FD" stroke-width="3" fill="none" />
+          <circle class="aqua-glow" cx="85" cy="36" r="10" fill="#FEF08A" opacity="0.65" />
+          <circle cx="85" cy="36" r="5" fill="#FACC15" />
+          <circle cx="60" cy="50" r="4" fill="#FEF08A" /><circle cx="61" cy="50" r="2" fill="#0F172A" />
+          <path d="M56,66 L61,61 L65,66 L70,61 L74,66" stroke="#FFF" stroke-width="2.2" fill="none" />
+        ` },
       { id: 'jellyfish', cat: 'fish', cost: 22, layer: 'swim', vi: 'Sứa Biển', en: 'Jellyfish',
         preview: `<path d="M22,52 Q22,18 50,18 Q78,18 78,52 Q64,46 50,52 Q36,46 22,52 Z" fill="#F472B6" fill-opacity="0.88" stroke="#DB2777" stroke-width="2.5"/><path d="M32,52 Q26,68 34,84 M44,52 Q48,70 42,88 M56,52 Q52,70 58,88 M68,52 Q74,68 66,84" stroke="#F9A8D4" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="42" cy="38" r="2.8" fill="#831843"/><circle cx="58" cy="38" r="2.8" fill="#831843"/><path d="M46,43 Q50,46 54,43" stroke="#831843" stroke-width="2" fill="none"/>`,
-        svg: `<g class="aqua-float" style="animation-duration:3.8s;animation-delay:-1s"><g transform="translate(765,155) scale(0.85)">
-          <path d="M22,52 Q22,18 50,18 Q78,18 78,52 Q64,46 50,52 Q36,46 22,52 Z" fill="#F472B6" fill-opacity="0.85" stroke="#DB2777" stroke-width="2.5"/>
-          <path d="M32,52 Q26,68 34,84 M44,52 Q48,70 42,88 M56,52 Q52,70 58,88 M68,52 Q74,68 66,84" stroke="#FBCFE8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-          <circle cx="42" cy="38" r="2.8" fill="#831843"/><circle cx="58" cy="38" r="2.8" fill="#831843"/>
-          <path d="M46,43 Q50,46 54,43" stroke="#831843" stroke-width="2" fill="none"/>
-        </g></g>` },
+        svg: `<path d="M22,52 Q22,18 50,18 Q78,18 78,52 Q64,46 50,52 Q36,46 22,52 Z" fill="#F472B6" fill-opacity="0.85" stroke="#DB2777" stroke-width="2.5" />
+          <path d="M32,52 Q26,68 34,84 M44,52 Q48,70 42,88 M56,52 Q52,70 58,88 M68,52 Q74,68 66,84" stroke="#FBCFE8" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <circle cx="42" cy="38" r="2.8" fill="#831843" /><circle cx="58" cy="38" r="2.8" fill="#831843" />
+          <path d="M46,43 Q50,46 54,43" stroke="#831843" stroke-width="2" fill="none" />
+        ` },
       { id: 'seahorse', cat: 'fish', cost: 20, layer: 'swim', vi: 'Cá Ngựa', en: 'Seahorse',
         preview: `<path d="M56,22 Q68,24 72,30 L62,34 Q60,46 56,58 Q50,74 60,78 Q66,80 62,86 Q50,90 44,78 Q38,64 44,46 Q36,34 44,24 Q50,18 56,22 Z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/><path d="M42,36 Q32,42 40,50" fill="#FDE047" stroke="#C2410C" stroke-width="2"/><circle cx="56" cy="27" r="2.6" fill="#0F172A"/>`,
-        svg: `<g class="aqua-float" style="animation-duration:3.2s;animation-delay:-0.5s"><g transform="translate(178,245) scale(0.75)">
-          <path d="M56,22 Q68,24 74,30 L62,34 Q60,46 56,58 Q50,74 60,78 Q66,80 62,86 Q50,90 44,78 Q38,64 44,46 Q36,34 44,24 Q50,18 56,22 Z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
-          <path d="M42,36 Q30,42 40,52" fill="#FDE047" stroke="#C2410C" stroke-width="2"/>
-          <circle cx="56" cy="27" r="2.8" fill="#0F172A"/><circle cx="57" cy="26" r="1" fill="#FFF"/>
-        </g></g>` },
+        svg: `<path d="M56,22 Q68,24 74,30 L62,34 Q60,46 56,58 Q50,74 60,78 Q66,80 62,86 Q50,90 44,78 Q38,64 44,46 Q36,34 44,24 Q50,18 56,22 Z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5" />
+          <path d="M42,36 Q30,42 40,52" fill="#FDE047" stroke="#C2410C" stroke-width="2" />
+          <circle cx="56" cy="27" r="2.8" fill="#0F172A" /><circle cx="57" cy="26" r="1" fill="#FFF" />
+        ` },
 
       // === ỐC, TÔM, CUA & SAO BIỂN (SHELL) ===
       { id: 'starfish', cat: 'shell', cost: 12, layer: 'front', vi: 'Sao Biển', en: 'Starfish',
         preview: `<polygon points="50,14 60,38 86,40 66,57 73,83 50,69 27,83 34,57 14,40 40,38" fill="#FB7185" stroke="#E11D48" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="48" r="3" fill="#FFF1F2"/><circle cx="43" cy="54" r="2.5" fill="#0F172A"/><circle cx="57" cy="54" r="2.5" fill="#0F172A"/><path d="M46,60 Q50,64 54,60" stroke="#881337" stroke-width="2" fill="none"/>`,
-        svg: `<g transform="translate(275,348) rotate(-10) scale(0.65)">
-          <polygon points="50,14 60,38 86,40 66,57 73,83 50,69 27,83 34,57 14,40 40,38" fill="#FB7185" stroke="#E11D48" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="43" cy="52" r="2.8" fill="#0F172A"/><circle cx="57" cy="52" r="2.8" fill="#0F172A"/>
-          <path d="M46,59 Q50,63 54,59" stroke="#881337" stroke-width="2.2" fill="none"/>
-        </g>` },
+        svg: `<polygon points="50,14 60,38 86,40 66,57 73,83 50,69 27,83 34,57 14,40 40,38" fill="#FB7185" stroke="#E11D48" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="43" cy="52" r="2.8" fill="#0F172A" /><circle cx="57" cy="52" r="2.8" fill="#0F172A" />
+          <path d="M46,59 Q50,63 54,59" stroke="#881337" stroke-width="2.2" fill="none" />
+        ` },
       { id: 'crab', cat: 'shell', cost: 18, layer: 'front', vi: 'Cua Biển', en: 'Sea Crab',
         preview: `<ellipse cx="50" cy="60" rx="24" ry="16" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5"/><path d="M32,48 Q22,30 28,24 Q34,26 32,34 Q38,26 40,34 Q38,44 36,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/><path d="M68,48 Q78,30 72,24 Q66,26 68,34 Q62,26 60,34 Q62,44 64,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/><path d="M28,62 L14,68 M30,70 L18,80 M72,62 L86,68 M70,70 L82,80" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="54" r="3.5" fill="#FFF"/><circle cx="42" cy="54" r="2" fill="#0F172A"/><circle cx="58" cy="54" r="3.5" fill="#FFF"/><circle cx="58" cy="54" r="2" fill="#0F172A"/>`,
-        svg: `<g class="aqua-crawl" style="animation-duration:5s"><g transform="translate(362,348) scale(0.68)">
-          <ellipse cx="50" cy="60" rx="24" ry="16" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5"/>
-          <path d="M32,48 Q22,30 28,24 Q34,26 32,34 Q38,26 40,34 Q38,44 36,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/>
-          <path d="M68,48 Q78,30 72,24 Q66,26 68,34 Q62,26 60,34 Q62,44 64,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/>
-          <path d="M28,62 L14,68 M30,70 L18,80 M72,62 L86,68 M70,70 L82,80" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="42" cy="54" r="3.5" fill="#FFF"/><circle cx="42" cy="54" r="2" fill="#0F172A"/>
-          <circle cx="58" cy="54" r="3.5" fill="#FFF"/><circle cx="58" cy="54" r="2" fill="#0F172A"/>
-        </g></g>` },
+        svg: `<ellipse cx="50" cy="60" rx="24" ry="16" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5" />
+          <path d="M32,48 Q22,30 28,24 Q34,26 32,34 Q38,26 40,34 Q38,44 36,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2" />
+          <path d="M68,48 Q78,30 72,24 Q66,26 68,34 Q62,26 60,34 Q62,44 64,48 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2" />
+          <path d="M28,62 L14,68 M30,70 L18,80 M72,62 L86,68 M70,70 L82,80" stroke="#B91C1C" stroke-width="4" stroke-linecap="round" />
+          <circle cx="42" cy="54" r="3.5" fill="#FFF" /><circle cx="42" cy="54" r="2" fill="#0F172A" />
+          <circle cx="58" cy="54" r="3.5" fill="#FFF" /><circle cx="58" cy="54" r="2" fill="#0F172A" />
+        ` },
       { id: 'lobster', cat: 'shell', cost: 24, layer: 'front', vi: 'Tôm Hùm', en: 'Lobster',
         preview: `<ellipse cx="50" cy="58" rx="13" ry="22" fill="#DC2626" stroke="#991B1B" stroke-width="2.5"/><path d="M40,78 L32,88 L50,84 L68,88 L60,78 Z" fill="#EF4444"/><path d="M42,40 Q24,26 24,14 Q34,16 34,24 Q40,18 42,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/><path d="M58,40 Q76,26 76,14 Q66,16 66,24 Q60,18 58,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/><path d="M46,36 Q38,16 26,8 M54,36 Q62,16 74,8" stroke="#FCA5A5" stroke-width="2" fill="none"/><circle cx="45" cy="44" r="2.5" fill="#0F172A"/><circle cx="55" cy="44" r="2.5" fill="#0F172A"/>`,
-        svg: `<g transform="translate(465,342) rotate(12) scale(0.76)">
-          <ellipse cx="50" cy="58" rx="13" ry="22" fill="#DC2626" stroke="#991B1B" stroke-width="2.5"/>
-          <path d="M40,78 L32,88 L50,84 L68,88 L60,78 Z" fill="#EF4444"/>
-          <path d="M42,40 Q24,26 24,14 Q34,16 34,24 Q40,18 42,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
-          <path d="M58,40 Q76,26 76,14 Q66,16 66,24 Q60,18 58,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
-          <path d="M46,36 Q38,16 26,8 M54,36 Q62,16 74,8" stroke="#FCA5A5" stroke-width="2" fill="none"/>
-          <circle cx="45" cy="44" r="2.5" fill="#0F172A"/><circle cx="55" cy="44" r="2.5" fill="#0F172A"/>
-        </g>` },
+        svg: `<ellipse cx="50" cy="58" rx="13" ry="22" fill="#DC2626" stroke="#991B1B" stroke-width="2.5" />
+          <path d="M40,78 L32,88 L50,84 L68,88 L60,78 Z" fill="#EF4444" />
+          <path d="M42,40 Q24,26 24,14 Q34,16 34,24 Q40,18 42,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2" />
+          <path d="M58,40 Q76,26 76,14 Q66,16 66,24 Q60,18 58,28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2" />
+          <path d="M46,36 Q38,16 26,8 M54,36 Q62,16 74,8" stroke="#FCA5A5" stroke-width="2" fill="none" />
+          <circle cx="45" cy="44" r="2.5" fill="#0F172A" /><circle cx="55" cy="44" r="2.5" fill="#0F172A" />
+        ` },
       { id: 'slipper_lobster', cat: 'shell', cost: 24, layer: 'front', vi: 'Tôm Mũ Ni', en: 'Slipper Lobster',
         preview: `<path d="M24,38 Q26,18 50,18 Q74,18 76,38 L66,68 L50,78 L34,68 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/><path d="M24,38 Q36,24 50,36 Q64,24 76,38" fill="#F59E0B" stroke="#92400E" stroke-width="2"/><path d="M34,50 L66,50 M36,60 L64,60" stroke="#92400E" stroke-width="2.5"/><path d="M38,72 L30,86 L50,82 L70,86 L62,72 Z" fill="#B45309"/><circle cx="40" cy="38" r="2.6" fill="#0F172A"/><circle cx="60" cy="38" r="2.6" fill="#0F172A"/>`,
-        svg: `<g transform="translate(558,348) rotate(-14) scale(0.72)">
-          <path d="M24,38 Q26,18 50,18 Q74,18 76,38 L66,68 L50,78 L34,68 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
-          <path d="M24,38 Q36,24 50,36 Q64,24 76,38" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
-          <path d="M34,50 L66,50 M36,60 L64,60" stroke="#92400E" stroke-width="2.5"/>
-          <path d="M38,72 L30,86 L50,82 L70,86 L62,72 Z" fill="#B45309"/>
-          <circle cx="40" cy="38" r="2.6" fill="#0F172A"/><circle cx="60" cy="38" r="2.6" fill="#0F172A"/>
-        </g>` },
+        svg: `<path d="M24,38 Q26,18 50,18 Q74,18 76,38 L66,68 L50,78 L34,68 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5" />
+          <path d="M24,38 Q36,24 50,36 Q64,24 76,38" fill="#F59E0B" stroke="#92400E" stroke-width="2" />
+          <path d="M34,50 L66,50 M36,60 L64,60" stroke="#92400E" stroke-width="2.5" />
+          <path d="M38,72 L30,86 L50,82 L70,86 L62,72 Z" fill="#B45309" />
+          <circle cx="40" cy="38" r="2.6" fill="#0F172A" /><circle cx="60" cy="38" r="2.6" fill="#0F172A" />
+        ` },
       { id: 'mantis_shrimp', cat: 'shell', cost: 25, layer: 'front', vi: 'Tôm Tít', en: 'Mantis Shrimp',
         preview: `<path d="M20,66 Q36,42 74,44 Q82,50 74,60 Q46,62 28,74 Z" fill="#10B981" stroke="#065F46" stroke-width="2.5"/><path d="M38,52 L42,64 M50,48 L52,61 M62,46 L63,59" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/><path d="M20,66 L8,60 L14,76 Z" fill="#3B82F6"/><path d="M76,46 L90,34 M76,52 L92,50" stroke="#F43F5E" stroke-width="2.5"/><circle cx="74" cy="40" r="4" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/><circle cx="75" cy="40" r="1.8" fill="#0F172A"/>`,
-        svg: `<g class="aqua-crawl" style="animation-duration:4.5s;animation-delay:-1.5s"><g transform="translate(192,350) scale(0.75)">
-          <path d="M20,66 Q36,42 74,44 Q82,50 74,60 Q46,62 28,74 Z" fill="#10B981" stroke="#065F46" stroke-width="2.5"/>
-          <path d="M38,52 L42,64 M50,48 L52,61 M62,46 L63,59" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
-          <path d="M20,66 L8,60 L14,76 Z" fill="#3B82F6"/>
-          <path d="M76,46 L90,34 M76,52 L92,50" stroke="#F43F5E" stroke-width="2.5"/>
-          <circle cx="74" cy="40" r="4" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/><circle cx="75" cy="40" r="1.8" fill="#0F172A"/>
-        </g></g>` },
+        svg: `<path d="M20,66 Q36,42 74,44 Q82,50 74,60 Q46,62 28,74 Z" fill="#10B981" stroke="#065F46" stroke-width="2.5" />
+          <path d="M38,52 L42,64 M50,48 L52,61 M62,46 L63,59" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+          <path d="M20,66 L8,60 L14,76 Z" fill="#3B82F6" />
+          <path d="M76,46 L90,34 M76,52 L92,50" stroke="#F43F5E" stroke-width="2.5" />
+          <circle cx="74" cy="40" r="4" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5" /><circle cx="75" cy="40" r="1.8" fill="#0F172A" />
+        ` },
       { id: 'sea_snail', cat: 'shell', cost: 14, layer: 'front', vi: 'Ốc Biển', en: 'Conch Sea Shell',
         preview: `<g transform="rotate(-12 50 50)">
           <path d="M52,10 Q60,18 62,28 Q50,31 42,27 Q45,17 52,10 Z" fill="#FB923C" stroke="#9A3412" stroke-width="2.4" stroke-linejoin="round"/>
@@ -943,32 +923,30 @@
           <circle cx="48" cy="44" r="2.2" fill="#C2410C" opacity="0.7"/><circle cx="62" cy="49" r="2.2" fill="#C2410C" opacity="0.7"/><circle cx="53" cy="24" r="1.8" fill="#FFF7ED" opacity="0.8"/>
           <path d="M29,56 Q34,50 42,48" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.8"/>
         </g>`,
-        svg: `<g transform="translate(86,350) scale(0.68)"><g transform="rotate(-12 50 50)">
-          <path d="M52,10 Q60,18 62,28 Q50,31 42,27 Q45,17 52,10 Z" fill="#FB923C" stroke="#9A3412" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M38,26 Q52,22 66,28 Q71,36 69,43 Q52,47 34,40 Q32,32 38,26 Z" fill="#FDBA74" stroke="#9A3412" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M31,39 Q52,34 73,43 Q78,53 74,62 Q52,68 27,57 Q24,47 31,39 Z" fill="#FED7AA" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M24,55 Q51,48 77,61 Q81,76 66,85 Q48,93 32,83 Q18,72 24,55 Z" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M38,63 Q56,57 69,66 Q73,77 60,83 Q46,87 38,79 Q32,71 38,63 Z" fill="#FB7185" stroke="#BE123C" stroke-width="2"/>
-          <path d="M44,68 Q56,64 63,70 Q65,76 56,79 Q47,81 44,75 Z" fill="#FECDD3" opacity="0.75"/>
-          <path d="M36,48 Q46,45 55,49 M44,33 Q52,31 60,34 M30,66 Q34,62 38,63" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-          <circle cx="48" cy="44" r="2.2" fill="#C2410C" opacity="0.7"/><circle cx="62" cy="49" r="2.2" fill="#C2410C" opacity="0.7"/><circle cx="53" cy="24" r="1.8" fill="#FFF7ED" opacity="0.8"/>
-          <path d="M29,56 Q34,50 42,48" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.8"/>
-        </g></g>` },
+        svg: `<g transform="rotate(-12 50 50)">
+          <path d="M52,10 Q60,18 62,28 Q50,31 42,27 Q45,17 52,10 Z" fill="#FB923C" stroke="#9A3412" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M38,26 Q52,22 66,28 Q71,36 69,43 Q52,47 34,40 Q32,32 38,26 Z" fill="#FDBA74" stroke="#9A3412" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M31,39 Q52,34 73,43 Q78,53 74,62 Q52,68 27,57 Q24,47 31,39 Z" fill="#FED7AA" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M24,55 Q51,48 77,61 Q81,76 66,85 Q48,93 32,83 Q18,72 24,55 Z" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M38,63 Q56,57 69,66 Q73,77 60,83 Q46,87 38,79 Q32,71 38,63 Z" fill="#FB7185" stroke="#BE123C" stroke-width="2" />
+          <path d="M44,68 Q56,64 63,70 Q65,76 56,79 Q47,81 44,75 Z" fill="#FECDD3" opacity="0.75" />
+          <path d="M36,48 Q46,45 55,49 M44,33 Q52,31 60,34 M30,66 Q34,62 38,63" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          <circle cx="48" cy="44" r="2.2" fill="#C2410C" opacity="0.7" /><circle cx="62" cy="49" r="2.2" fill="#C2410C" opacity="0.7" /><circle cx="53" cy="24" r="1.8" fill="#FFF7ED" opacity="0.8" />
+          <path d="M29,56 Q34,50 42,48" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.8" />
+        </g>` },
       { id: 'spider_conch', cat: 'shell', cost: 16, layer: 'front', vi: 'Ốc Bàn Tay', en: 'Spider Conch',
         preview: `<path d="M50,30 L50,10 M62,36 L82,20 M66,50 L88,48 M62,64 L82,78 M50,70 L50,90 M36,64 L20,76 M36,36 L20,24" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="20" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/><ellipse cx="52" cy="50" rx="10" ry="15" fill="#FB7185" opacity="0.85"/>`,
-        svg: `<g transform="translate(698,356) rotate(10) scale(0.66)">
-          <path d="M50,30 L50,10 M62,36 L82,20 M66,50 L88,48 M62,64 L82,78 M50,70 L50,90 M36,64 L20,76 M36,36 L20,24" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round"/>
-          <ellipse cx="50" cy="50" rx="20" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
-          <ellipse cx="52" cy="50" rx="10" ry="15" fill="#FB7185" opacity="0.85"/>
-        </g>` },
+        svg: `<path d="M50,30 L50,10 M62,36 L82,20 M66,50 L88,48 M62,64 L82,78 M50,70 L50,90 M36,64 L20,76 M36,36 L20,24" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round" />
+          <ellipse cx="50" cy="50" rx="20" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2.5" />
+          <ellipse cx="52" cy="50" rx="10" ry="15" fill="#FB7185" opacity="0.85" />
+        ` },
       { id: 'moon_snail', cat: 'shell', cost: 16, layer: 'front', vi: 'Ốc Mặt Trăng', en: 'Moon Turban Shell',
         preview: `<circle cx="50" cy="52" r="28" fill="#10B981" stroke="#047857" stroke-width="3"/><circle cx="54" cy="54" r="18" fill="#FEF9C3" stroke="#D97706" stroke-width="2.5"/><circle cx="54" cy="54" r="10" fill="#FDE047" opacity="0.8"/><path d="M30,38 Q42,26 56,30" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round" fill="none"/>`,
-        svg: `<g transform="translate(792,356) scale(0.62)">
-          <circle cx="50" cy="52" r="28" fill="#10B981" stroke="#047857" stroke-width="3"/>
-          <circle cx="54" cy="54" r="18" fill="#FEF9C3" stroke="#D97706" stroke-width="2.5"/>
-          <circle cx="54" cy="54" r="10" fill="#FDE047" opacity="0.85"/>
-          <path d="M30,38 Q42,26 56,30" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round" fill="none"/>
-        </g>` }
+        svg: `<circle cx="50" cy="52" r="28" fill="#10B981" stroke="#047857" stroke-width="3" />
+          <circle cx="54" cy="54" r="18" fill="#FEF9C3" stroke="#D97706" stroke-width="2.5" />
+          <circle cx="54" cy="54" r="10" fill="#FDE047" opacity="0.85" />
+          <path d="M30,38 Q42,26 56,30" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round" fill="none" />
+        ` }
     ];
 
     /* =========================================================================
@@ -1045,7 +1023,7 @@
        ========================================================================= */
     let timers = [];
     function safeTimeout(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
-    function clearLoops() { timers.forEach(clearTimeout); timers = []; }
+    function clearLoops() { timers.forEach(clearTimeout); timers = []; stopAquaSim(); }
 
     function miloSVG(mood = 'idle') {
       const eyes = mood === 'happy'
@@ -2306,50 +2284,303 @@
     /* =========================================================================
        11. TREEHOUSE & PARENT CORNER
        ========================================================================= */
-    function miloDiverSVG() {
-      return `<g class="aqua-float" style="animation-duration:3.6s">
-        <g transform="translate(388,162) scale(0.95)">
-          <rect x="26" y="64" width="12" height="24" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
-          <rect x="62" y="64" width="12" height="24" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
-          ${miloSVG('happy')}
-          <circle cx="50" cy="45" r="32" fill="#BAE6FD" fill-opacity="0.28" stroke="#E0F2FE" stroke-width="3.5"/>
-          <path d="M28,32 Q38,20 56,22" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75"/>
-          <rect x="30" y="72" width="40" height="7" rx="3.5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
-          <circle class="aqua-bubble-1" cx="76" cy="24" r="4.5" fill="#E0F2FE" fill-opacity="0.75" stroke="#FFF" stroke-width="1.5"/>
-          <circle class="aqua-bubble-2" cx="84" cy="14" r="3" fill="#E0F2FE" fill-opacity="0.7" stroke="#FFF" stroke-width="1.2"/>
-        </g>
-      </g>`;
+    /* =========================================================================
+       LIVING OCEAN AQUARIUM AI ENGINE (Autonomous Swimming/Crawling, Zero Collision,
+       Grazing Seaweed, Burrowing in Sand, Entering Cave, Hiding Behind Corals & Kelp)
+       ========================================================================= */
+    const AQUA_DECOR_META = {
+      cave:         { kind: 'cave',    x: 106, y: 348 },
+      seaweed_kelp: { kind: 'seaweed', x: 196, y: 292, baseY: 368 },
+      seaweed_fern: { kind: 'seaweed', x: 668, y: 342, baseY: 374 },
+      coral_red:    { kind: 'coral',   x: 275, y: 344 },
+      coral_pink:   { kind: 'coral',   x: 755, y: 354 },
+      coral_brain:  { kind: 'coral',   x: 564, y: 358 },
+      bubbles:      { kind: 'bubbles', x: 155, y: 368 }
+    };
+
+    const AQUA_CREATURE_CFG = {
+      shark:           { mode: 'swim',  scale: 1.08, r: 42, minY: 62,  maxY: 268, spd: 52, flip: true,  acts: ['hide_coral', 'hide_seaweed', 'cave'] },
+      dolphin:         { mode: 'swim',  scale: 1.04, r: 40, minY: 56,  maxY: 255, spd: 58, flip: true,  acts: ['hide_seaweed', 'hide_coral'] },
+      orca:            { mode: 'swim',  scale: 1.14, r: 45, minY: 58,  maxY: 238, spd: 46, flip: true,  acts: ['hide_seaweed'] },
+      manta:           { mode: 'swim',  scale: 0.98, r: 40, minY: 78,  maxY: 368, spd: 40, flip: false, acts: ['burrow', 'hide_coral', 'hide_seaweed'] },
+      swordfish:       { mode: 'swim',  scale: 1.00, r: 38, minY: 58,  maxY: 260, spd: 64, flip: true,  acts: ['hide_seaweed'] },
+      turtle:          { mode: 'swim',  scale: 0.94, r: 35, minY: 78,  maxY: 360, spd: 36, flip: true,  acts: ['eat_seaweed', 'hide_seaweed', 'burrow', 'cave', 'hide_coral'] },
+      seal:            { mode: 'swim',  scale: 0.90, r: 35, minY: 68,  maxY: 325, spd: 45, flip: true,  acts: ['cave', 'hide_coral', 'hide_seaweed'] },
+      sealion:         { mode: 'swim',  scale: 0.90, r: 35, minY: 72,  maxY: 325, spd: 44, flip: true,  acts: ['cave', 'hide_seaweed', 'hide_coral'] },
+      penguin:         { mode: 'swim',  scale: 0.80, r: 30, minY: 58,  maxY: 305, spd: 52, flip: false, acts: ['eat_seaweed', 'hide_coral', 'hide_seaweed'] },
+      clownfish:       { mode: 'swim',  scale: 0.72, r: 26, minY: 96,  maxY: 352, spd: 44, flip: true,  acts: ['hide_coral', 'hide_seaweed', 'eat_seaweed', 'cave'] },
+      angelfish:       { mode: 'swim',  scale: 0.78, r: 28, minY: 88,  maxY: 348, spd: 40, flip: true,  acts: ['hide_coral', 'hide_seaweed', 'eat_seaweed', 'cave'] },
+      puffer:          { mode: 'swim',  scale: 0.76, r: 28, minY: 98,  maxY: 352, spd: 34, flip: true,  acts: ['eat_seaweed', 'hide_coral', 'hide_seaweed', 'cave', 'burrow'] },
+      angler:          { mode: 'swim',  scale: 0.84, r: 31, minY: 165, maxY: 356, spd: 32, flip: true,  acts: ['cave', 'hide_coral', 'hide_seaweed'] },
+      jellyfish:       { mode: 'float', scale: 0.80, r: 30, minY: 62,  maxY: 295, spd: 24, flip: false, acts: ['hide_seaweed', 'hide_coral'] },
+      seahorse:        { mode: 'float', scale: 0.72, r: 24, minY: 120, maxY: 356, spd: 26, flip: true,  acts: ['hide_seaweed', 'hide_coral', 'eat_seaweed'] },
+      starfish:        { mode: 'crawl', scale: 0.62, r: 24, minY: 372, maxY: 414, spd: 14, flip: false, acts: ['burrow', 'hide_coral', 'cave'] },
+      crab:            { mode: 'crawl', scale: 0.66, r: 26, minY: 368, maxY: 412, spd: 30, flip: false, acts: ['burrow', 'cave', 'eat_seaweed', 'hide_coral', 'hide_seaweed'] },
+      lobster:         { mode: 'crawl', scale: 0.72, r: 28, minY: 368, maxY: 412, spd: 26, flip: false, acts: ['cave', 'burrow', 'eat_seaweed', 'hide_coral'] },
+      slipper_lobster: { mode: 'crawl', scale: 0.70, r: 28, minY: 370, maxY: 414, spd: 24, flip: false, acts: ['burrow', 'cave', 'hide_coral'] },
+      mantis_shrimp:   { mode: 'crawl', scale: 0.72, r: 28, minY: 368, maxY: 412, spd: 34, flip: true,  acts: ['burrow', 'cave', 'eat_seaweed', 'hide_seaweed'] },
+      sea_snail:       { mode: 'crawl', scale: 0.64, r: 24, minY: 374, maxY: 416, spd: 13, flip: false, acts: ['burrow', 'eat_seaweed', 'hide_coral', 'hide_seaweed'] },
+      spider_conch:    { mode: 'crawl', scale: 0.64, r: 25, minY: 374, maxY: 416, spd: 12, flip: false, acts: ['burrow', 'hide_coral', 'cave'] },
+      moon_snail:      { mode: 'crawl', scale: 0.62, r: 24, minY: 374, maxY: 416, spd: 13, flip: false, acts: ['burrow', 'eat_seaweed', 'hide_seaweed'] }
+    };
+
+    let aquaRaf = null;
+    let aquaRuntime = {};
+
+    function stopAquaSim() {
+      if (aquaRaf) { cancelAnimationFrame(aquaRaf); aquaRaf = null; }
     }
 
-    function wrapAquaDrag(id, innerSvg) {
+    function getLiveDecorList() {
+      const list = [];
+      for (const [id, meta] of Object.entries(AQUA_DECOR_META)) {
+        if (!S.equipped.includes(id)) continue;
+        const off = (S.aquaPos && S.aquaPos[id]) || { dx: 0, dy: 0 };
+        list.push({
+          id,
+          kind: meta.kind,
+          x: meta.x + off.dx,
+          y: meta.y + off.dy,
+          baseY: (meta.baseY || meta.y) + off.dy
+        });
+      }
+      return list;
+    }
+
+    function wrapDecorDrag(id, innerSvg) {
       const p = (S.aquaPos && S.aquaPos[id]) || { dx: 0, dy: 0 };
-      return `<g class="aqua-drag" data-aid="${id}" transform="translate(${p.dx},${p.dy})" style="cursor:grab;touch-action:none">${innerSvg}</g>`;
+      return `<g class="aqua-decor-drag" data-aid="${id}" transform="translate(${p.dx},${p.dy})" style="cursor:grab;touch-action:none">${innerSvg}</g>`;
     }
 
-    function bindAquariumDrag() {
+    function sandMoundMarkup(isRainbow) {
+      if (isRainbow) {
+        return `<path d="M-36,16 Q-22,-3 0,-5 Q22,-3 36,16 Q20,25 0,25 Q-20,25 -36,16 Z" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.8"/>
+          <ellipse cx="-14" cy="12" rx="7" ry="4" fill="#F472B6"/><ellipse cx="6" cy="14" rx="8" ry="4.5" fill="#38BDF8"/><ellipse cx="19" cy="10" rx="6" ry="3.5" fill="#FACC15"/><ellipse cx="-3" cy="6" rx="5.5" ry="3" fill="#34D399"/>`;
+      }
+      return `<path d="M-36,16 Q-22,-3 0,-5 Q22,-3 36,16 Q20,25 0,25 Q-20,25 -36,16 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.8"/>
+        <path d="M-28,15 Q-14,3 0,2 Q14,3 28,15 Z" fill="#FDE68A" opacity="0.72"/>
+        <circle cx="-13" cy="11" r="2.6" fill="#FFFBEB"/><circle cx="7" cy="13" r="3" fill="#D97706" opacity="0.55"/><circle cx="17" cy="8" r="2.2" fill="#FEF3C7"/>`;
+    }
+
+    function initAndStartAquaSim() {
+      stopAquaSim();
       const svg = document.getElementById('aqua-tank');
       if (!svg) return;
-      svg.querySelectorAll('.aqua-drag').forEach(el => {
+      const layerHidden = document.getElementById('aqua-layer-hidden');
+      const layerCreatures = document.getElementById('aqua-layer-creatures');
+      const layerFx = document.getElementById('aqua-layer-fx');
+      if (!layerHidden || !layerCreatures || !layerFx) return;
+
+      const isRainbow = S.equipped.includes('sand_rainbow');
+      const activeIds = AQUA_ITEMS.filter(i => AQUA_CREATURE_CFG[i.id] && S.equipped.includes(i.id)).map(i => i.id);
+      const agents = [];
+      const particles = [];
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      function spawnFx(x, y, type) {
+        if (particles.length > 42) return;
+        const el = document.createElementNS(svgNS, 'circle');
+        let r = 3.2, vx = (Math.random() - 0.5) * 14, vy = -26 - Math.random() * 20, life = 1.1;
+        if (type === 'bubble') {
+          r = 2.6 + Math.random() * 3;
+          el.setAttribute('fill', '#E0F2FE');
+          el.setAttribute('fill-opacity', '0.65');
+          el.setAttribute('stroke', '#FFFFFF');
+          el.setAttribute('stroke-width', '1.2');
+        } else if (type === 'leaf') {
+          r = 2.4 + Math.random() * 2.2;
+          vx = (Math.random() - 0.5) * 26;
+          vy = -12 - Math.random() * 18;
+          life = 0.95;
+          el.setAttribute('fill', Math.random() < 0.5 ? '#4ADE80' : '#86EFAC');
+          el.setAttribute('stroke', '#15803D');
+          el.setAttribute('stroke-width', '0.8');
+        } else {
+          r = 2.2 + Math.random() * 2.4;
+          vx = (Math.random() - 0.5) * 38;
+          vy = -22 - Math.random() * 18;
+          life = 0.72;
+          const cols = isRainbow ? ['#F472B6', '#38BDF8', '#FACC15', '#34D399', '#E0F2FE'] : ['#FEF08A', '#FBBF24', '#F59E0B'];
+          el.setAttribute('fill', cols[Math.floor(Math.random() * cols.length)]);
+        }
+        el.setAttribute('r', r.toFixed(1));
+        el.setAttribute('cx', x.toFixed(1));
+        el.setAttribute('cy', y.toFixed(1));
+        layerFx.appendChild(el);
+        particles.push({ el, x, y, vx, vy, age: 0, life, gravity: type === 'sand' ? 68 : (type === 'leaf' ? 10 : -8) });
+      }
+
+      // Build creature agents with non-overlapping initial positions
+      activeIds.forEach((id, idx) => {
+        const cfg = AQUA_CREATURE_CFG[id];
+        const saved = aquaRuntime[id];
+        let x, y;
+        if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+          x = Math.max(52, Math.min(828, saved.x));
+          y = Math.max(cfg.minY, Math.min(cfg.maxY, saved.y));
+        } else {
+          let placed = false;
+          for (let tries = 0; tries < 28; tries++) {
+            const tx = 75 + Math.random() * 730;
+            const ty = cfg.minY + Math.random() * Math.max(4, cfg.maxY - cfg.minY);
+            if (agents.every(o => Math.hypot(o.x - tx, o.y - ty) >= (o.r + cfg.r) * 1.15)) {
+              x = tx; y = ty; placed = true; break;
+            }
+          }
+          if (!placed) {
+            x = 90 + ((idx * 137) % 700);
+            y = cfg.minY + ((idx * 43) % Math.max(10, cfg.maxY - cfg.minY));
+          }
+        }
+
+        const el = document.getElementById('ac-' + id);
+        if (!el) return;
+        const bodyEl = el.querySelector('.ac-body');
+        const moundEl = el.querySelector('.ac-mound');
+        const ang = Math.random() * Math.PI * 2;
+        agents.push({
+          id, cfg, el, bodyEl, moundEl,
+          x, y,
+          vx: Math.cos(ang) * cfg.spd * 0.6,
+          vy: cfg.mode === 'crawl' ? 0 : Math.sin(ang) * cfg.spd * 0.25,
+          facing: Math.cos(ang) >= 0 ? 1 : -1,
+          tilt: 0,
+          r: cfg.r,
+          state: 'wander',
+          timer: 2.0 + Math.random() * 4.2,
+          tx: 90 + Math.random() * 700,
+          ty: cfg.minY + Math.random() * Math.max(4, cfg.maxY - cfg.minY),
+          targetDecorId: null,
+          targetSide: 1,
+          inBackLayer: false,
+          burrowAmt: 0,
+          caveAmt: 0,
+          wiggleTime: 0,
+          fxTimer: 0.6 + Math.random(),
+          phase: Math.random() * Math.PI * 2
+        });
+      });
+
+      function setBackLayer(a, behind) {
+        if (a.inBackLayer === behind) return;
+        a.inBackLayer = behind;
+        if (behind) layerHidden.appendChild(a.el);
+        else layerCreatures.appendChild(a.el);
+      }
+
+      function pickNextBehavior(a) {
+        setBackLayer(a, false);
+        a.targetDecorId = null;
+        const decors = getLiveDecorList();
+        const opts = ['wander', 'wander'];
+
+        if (a.cfg.acts.includes('burrow')) opts.push('burrow');
+        if (a.cfg.acts.includes('cave') && decors.some(d => d.kind === 'cave')) opts.push('cave');
+        if (a.cfg.acts.includes('eat_seaweed') && decors.some(d => d.kind === 'seaweed')) opts.push('eat_seaweed');
+        if (a.cfg.acts.includes('hide_seaweed') && decors.some(d => d.kind === 'seaweed')) opts.push('hide_seaweed');
+        if (a.cfg.acts.includes('hide_coral') && decors.some(d => d.kind === 'coral')) opts.push('hide_coral');
+
+        const choice = opts[Math.floor(Math.random() * opts.length)];
+
+        if (choice === 'burrow') {
+          let bx = 95 + Math.random() * 690;
+          const by = 382 + Math.random() * 24;
+          for (let tries = 0; tries < 10; tries++) {
+            const cand = 95 + Math.random() * 690;
+            if (agents.every(o => o === a || o.state !== 'burrowed' || Math.abs(o.x - cand) > 75)) { bx = cand; break; }
+          }
+          a.state = 'go_burrow';
+          a.tx = bx; a.ty = by;
+          a.timer = 7.5;
+          return;
+        }
+
+        if (choice === 'cave') {
+          const cave = decors.find(d => d.kind === 'cave');
+          const busy = agents.some(o => o !== a && (o.state === 'go_cave' || o.state === 'in_cave'));
+          if (cave && !busy) {
+            a.state = 'go_cave';
+            a.targetDecorId = cave.id;
+            a.tx = cave.x;
+            a.ty = a.cfg.mode === 'crawl' ? Math.max(a.cfg.minY, Math.min(a.cfg.maxY, cave.y + 18)) : cave.y;
+            a.timer = 9;
+            return;
+          }
+        }
+
+        if (choice === 'eat_seaweed') {
+          const sws = decors.filter(d => d.kind === 'seaweed');
+          const sw = sws[Math.floor(Math.random() * sws.length)];
+          if (sw) {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            a.state = 'go_eat';
+            a.targetDecorId = sw.id;
+            a.targetSide = side;
+            a.tx = Math.max(58, Math.min(822, sw.x + side * (a.r + 12)));
+            a.ty = a.cfg.mode === 'crawl'
+              ? Math.max(a.cfg.minY, Math.min(a.cfg.maxY, sw.baseY + 8))
+              : Math.max(a.cfg.minY, Math.min(a.cfg.maxY, sw.y + (Math.random() - 0.5) * 46));
+            a.timer = 8;
+            return;
+          }
+        }
+
+        if (choice === 'hide_seaweed') {
+          const sws = decors.filter(d => d.kind === 'seaweed');
+          const sw = sws[Math.floor(Math.random() * sws.length)];
+          if (sw) {
+            a.state = 'go_seaweed';
+            a.targetDecorId = sw.id;
+            a.tx = Math.max(58, Math.min(822, sw.x + (Math.random() - 0.5) * 18));
+            a.ty = a.cfg.mode === 'crawl'
+              ? Math.max(a.cfg.minY, Math.min(a.cfg.maxY, sw.baseY + 6))
+              : Math.max(a.cfg.minY, Math.min(a.cfg.maxY, sw.y + (Math.random() - 0.5) * 32));
+            a.timer = 8;
+            return;
+          }
+        }
+
+        if (choice === 'hide_coral') {
+          const crs = decors.filter(d => d.kind === 'coral');
+          const cr = crs[Math.floor(Math.random() * crs.length)];
+          if (cr) {
+            a.state = 'go_coral';
+            a.targetDecorId = cr.id;
+            a.tx = Math.max(58, Math.min(822, cr.x + (Math.random() < 0.5 ? -14 : 14)));
+            a.ty = a.cfg.mode === 'crawl'
+              ? Math.max(a.cfg.minY, Math.min(a.cfg.maxY, cr.y + 28))
+              : Math.max(a.cfg.minY, Math.min(a.cfg.maxY, cr.y - 6));
+            a.timer = 8;
+            return;
+          }
+        }
+
+        // Default: free random swimming/crawling across the tank
+        a.state = 'wander';
+        a.tx = 68 + Math.random() * 744;
+        a.ty = a.cfg.minY + Math.random() * Math.max(4, a.cfg.maxY - a.cfg.minY);
+        a.timer = 3.0 + Math.random() * 4.5;
+      }
+
+      // Bind Dragging for Decorations (cave, corals, seaweeds, bubbles)
+      svg.querySelectorAll('.aqua-decor-drag').forEach(el => {
         let startX = 0, startY = 0, origDx = 0, origDy = 0, curDx = 0, curDy = 0;
-        let minDx = -800, maxDx = 800, minDy = -400, maxDy = 400;
+        let minDx = -700, maxDx = 700, minDy = -300, maxDy = 300;
         let active = false, moved = false;
         const id = el.dataset.aid;
 
         el.addEventListener('pointerdown', e => {
-          e.preventDefault();
-          e.stopPropagation();
+          e.preventDefault(); e.stopPropagation();
           const p = (S.aquaPos && S.aquaPos[id]) || { dx: 0, dy: 0 };
           origDx = p.dx; origDy = p.dy; curDx = origDx; curDy = origDy;
           startX = e.clientX; startY = e.clientY;
           active = true; moved = false;
           try {
             const bb = el.getBBox();
-            minDx = 6 - bb.x;
-            maxDx = 874 - (bb.x + bb.width);
-            minDy = 12 - bb.y;
-            maxDy = 434 - (bb.y + bb.height);
-            if (minDx > maxDx) { minDx = -200; maxDx = 200; }
-            if (minDy > maxDy) { minDy = -150; maxDy = 150; }
+            minDx = 6 - bb.x; maxDx = 874 - (bb.x + bb.width);
+            minDy = 24 - bb.y; maxDy = 434 - (bb.y + bb.height);
+            if (minDx > maxDx) { minDx = -240; maxDx = 240; }
+            if (minDy > maxDy) { minDy = -160; maxDy = 160; }
           } catch (err) {}
           try { el.setPointerCapture(e.pointerId); } catch (err) {}
           el.style.cursor = 'grabbing';
@@ -2357,47 +2588,361 @@
 
         el.addEventListener('pointermove', e => {
           if (!active) return;
-          const dxScr = e.clientX - startX, dyScr = e.clientY - startY;
-          if (!moved && Math.hypot(dxScr, dyScr) > 5) moved = true;
+          const dxS = e.clientX - startX, dyS = e.clientY - startY;
+          if (!moved && Math.hypot(dxS, dyS) > 5) moved = true;
           if (!moved) return;
           const rect = svg.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          const sx = 880 / rect.width, sy = 440 / rect.height;
-          curDx = Math.max(minDx, Math.min(maxDx, origDx + dxScr * sx));
-          curDy = Math.max(minDy, Math.min(maxDy, origDy + dyScr * sy));
+          curDx = Math.max(minDx, Math.min(maxDx, origDx + dxS * (880 / rect.width)));
+          curDy = Math.max(minDy, Math.min(maxDy, origDy + dyS * (440 / rect.height)));
           el.setAttribute('transform', `translate(${curDx.toFixed(1)},${curDy.toFixed(1)})`);
+          if (!S.aquaPos) S.aquaPos = {};
+          S.aquaPos[id] = { dx: Math.round(curDx), dy: Math.round(curDy) };
+          agents.forEach(a => {
+            if (a.targetDecorId === id) {
+              setBackLayer(a, false);
+              a.state = 'wander';
+              a.targetDecorId = null;
+              a.caveAmt = 0;
+              a.tx = 90 + Math.random() * 700;
+              a.ty = a.cfg.minY + Math.random() * Math.max(4, a.cfg.maxY - a.cfg.minY);
+              a.timer = 3;
+            }
+          });
         });
 
-        function finish(e) {
+        function endDecor(e) {
           if (!active) return;
           active = false;
           el.style.cursor = 'grab';
           try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+          if (moved) { saveState(); SFX.pop(); }
+          else { SFX.pop(); }
+        }
+        el.addEventListener('pointerup', endDecor);
+        el.addEventListener('pointercancel', endDecor);
+      });
+
+      // Bind Dragging & Tapping for Living Creatures
+      agents.forEach(a => {
+        let startX = 0, startY = 0, origX = 0, origY = 0, active = false, moved = false;
+        a.el.addEventListener('pointerdown', e => {
+          e.preventDefault(); e.stopPropagation();
+          active = true; moved = false;
+          origX = a.x; origY = a.y;
+          startX = e.clientX; startY = e.clientY;
+          setBackLayer(a, false);
+          a.state = 'dragging';
+          a.targetDecorId = null;
+          a.burrowAmt = 0;
+          a.caveAmt = 0;
+          a.vx = 0; a.vy = 0;
+          try { a.el.setPointerCapture(e.pointerId); } catch (err) {}
+          a.el.style.cursor = 'grabbing';
+        });
+
+        a.el.addEventListener('pointermove', e => {
+          if (!active) return;
+          const dxS = e.clientX - startX, dyS = e.clientY - startY;
+          if (!moved && Math.hypot(dxS, dyS) > 5) moved = true;
+          if (!moved) return;
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          a.x = Math.max(44, Math.min(836, origX + dxS * (880 / rect.width)));
+          const minDragY = a.cfg.mode === 'crawl' ? 355 : 44;
+          const maxDragY = a.cfg.mode === 'crawl' ? 418 : 395;
+          a.y = Math.max(minDragY, Math.min(maxDragY, origY + dyS * (440 / rect.height)));
+          if (Math.abs(dxS) > 2) a.facing = dxS > 0 ? 1 : -1;
+        });
+
+        function endCreature(e) {
+          if (!active) return;
+          active = false;
+          a.el.style.cursor = 'grab';
+          try { a.el.releasePointerCapture(e.pointerId); } catch (err) {}
+          a.state = 'wander';
+          a.tx = Math.max(68, Math.min(812, a.x + (Math.random() - 0.5) * 260));
+          a.ty = Math.max(a.cfg.minY, Math.min(a.cfg.maxY, a.y));
+          a.timer = 2.6 + Math.random() * 3.0;
           if (moved) {
-            if (!S.aquaPos) S.aquaPos = {};
-            S.aquaPos[id] = { dx: Math.round(curDx), dy: Math.round(curDy) };
-            saveState();
             SFX.pop();
+            spawnFx(a.x, a.y - 10, 'bubble');
+            spawnFx(a.x + 8, a.y - 6, 'bubble');
           } else {
-            App.tapCreature(id);
+            App.tapCreature(a.id);
+            a.vx = (a.facing || 1) * a.cfg.spd * 1.4;
+            for (let k = 0; k < 3; k++) spawnFx(a.x + (Math.random() - 0.5) * 16, a.y - 12, 'bubble');
           }
         }
-        el.addEventListener('pointerup', finish);
-        el.addEventListener('pointercancel', finish);
+        a.el.addEventListener('pointerup', endCreature);
+        a.el.addEventListener('pointercancel', endCreature);
       });
+
+      // Main 60fps Simulation Loop
+      let lastTs = performance.now();
+      function step(ts) {
+        if (!document.getElementById('aqua-tank')) { aquaRaf = null; return; }
+        const dt = Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const nowSec = ts / 1000;
+
+        // 1. Update steering & behavior state machine
+        for (let i = 0; i < agents.length; i++) {
+          const a = agents[i];
+          if (a.state === 'dragging') {
+            a.burrowAmt = 0; a.caveAmt = 0;
+            continue;
+          }
+
+          a.timer -= dt;
+          a.fxTimer -= dt;
+
+          const wantBurrow = a.state === 'burrowed' ? 1 : 0;
+          a.burrowAmt += (wantBurrow - a.burrowAmt) * Math.min(1, dt * 4.5);
+          const wantCave = a.state === 'in_cave' ? 1 : 0;
+          a.caveAmt += (wantCave - a.caveAmt) * Math.min(1, dt * 3.5);
+
+          if (a.state === 'eating') {
+            a.vx *= 0.85; a.vy *= 0.85;
+            a.facing = -a.targetSide;
+            a.wiggleTime += dt;
+            if (a.fxTimer <= 0) {
+              spawnFx(a.x + a.facing * (a.r * 0.65), a.y - 4, Math.random() < 0.65 ? 'leaf' : 'bubble');
+              a.fxTimer = 0.65 + Math.random() * 0.55;
+            }
+            if (a.timer <= 0) pickNextBehavior(a);
+            continue;
+          }
+
+          if (a.state === 'burrowed') {
+            a.vx *= 0.8; a.vy *= 0.8;
+            a.wiggleTime += dt;
+            if (a.wiggleTime < 0.85 && a.fxTimer <= 0) {
+              spawnFx(a.x + (Math.random() - 0.5) * 28, a.y + 8, 'sand');
+              spawnFx(a.x + (Math.random() - 0.5) * 28, a.y + 10, 'sand');
+              a.fxTimer = 0.18;
+            } else if (a.fxTimer <= 0) {
+              spawnFx(a.x + (Math.random() - 0.5) * 10, a.y - 6, 'bubble');
+              a.fxTimer = 1.6 + Math.random() * 1.4;
+            }
+            if (a.timer <= 0) {
+              for (let k = 0; k < 4; k++) spawnFx(a.x + (Math.random() - 0.5) * 26, a.y + 6, 'sand');
+              pickNextBehavior(a);
+            }
+            continue;
+          }
+
+          if (a.state === 'in_cave') {
+            a.vx *= 0.8; a.vy *= 0.8;
+            a.wiggleTime += dt;
+            if (a.fxTimer <= 0) {
+              spawnFx(a.x + (Math.random() - 0.5) * 14, a.y - 18, 'bubble');
+              a.fxTimer = 1.4 + Math.random() * 1.2;
+            }
+            if (a.timer <= 0) {
+              a.state = 'wander';
+              a.targetDecorId = null;
+              a.tx = Math.min(800, a.x + 150 + Math.random() * 180);
+              a.ty = a.cfg.minY + Math.random() * Math.max(4, a.cfg.maxY - a.cfg.minY);
+              a.timer = 4.0;
+            }
+            continue;
+          }
+
+          if (a.state === 'in_coral' || a.state === 'in_seaweed') {
+            a.vx *= 0.85; a.vy *= 0.85;
+            a.wiggleTime += dt;
+            if (a.fxTimer <= 0) {
+              spawnFx(a.x + (Math.random() - 0.5) * 14, a.y - 12, 'bubble');
+              a.fxTimer = 1.5 + Math.random() * 1.4;
+            }
+            if (a.timer <= 0) pickNextBehavior(a);
+            continue;
+          }
+
+          const dx = a.tx - a.x, dy = a.ty - a.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 16) {
+            if (a.state === 'go_eat') {
+              a.state = 'eating'; a.wiggleTime = 0; a.fxTimer = 0.25; a.timer = 3.2 + Math.random() * 2.4; continue;
+            } else if (a.state === 'go_burrow') {
+              a.state = 'burrowed'; a.wiggleTime = 0; a.fxTimer = 0.05; a.timer = 4.0 + Math.random() * 2.8; continue;
+            } else if (a.state === 'go_cave') {
+              a.state = 'in_cave'; a.wiggleTime = 0; a.fxTimer = 0.6; a.timer = 4.0 + Math.random() * 2.8; continue;
+            } else if (a.state === 'go_coral') {
+              setBackLayer(a, true); a.state = 'in_coral'; a.wiggleTime = 0; a.fxTimer = 0.8; a.timer = 3.8 + Math.random() * 2.6; continue;
+            } else if (a.state === 'go_seaweed') {
+              setBackLayer(a, true); a.state = 'in_seaweed'; a.wiggleTime = 0; a.fxTimer = 0.8; a.timer = 3.8 + Math.random() * 2.6; continue;
+            } else {
+              pickNextBehavior(a);
+              continue;
+            }
+          }
+
+          if (a.timer <= 0) {
+            pickNextBehavior(a);
+            continue;
+          }
+
+          const speedScale = dist < 60 ? Math.max(0.35, dist / 60) : 1.0;
+          const desVx = (dx / (dist || 1)) * a.cfg.spd * speedScale;
+          const desVy = (dy / (dist || 1)) * a.cfg.spd * speedScale;
+          const accel = a.cfg.mode === 'crawl' ? 4.2 : 2.6;
+          a.vx += (desVx - a.vx) * Math.min(1, dt * accel);
+          a.vy += (desVy - a.vy) * Math.min(1, dt * accel);
+        }
+
+        // 2. Pairwise Collision Avoidance (Zero overlapping, smooth gliding around each other)
+        for (let i = 0; i < agents.length; i++) {
+          const A = agents[i];
+          if (A.state === 'dragging' || A.caveAmt > 0.45) continue;
+          for (let j = i + 1; j < agents.length; j++) {
+            const B = agents[j];
+            if (B.state === 'dragging' || B.caveAmt > 0.45) continue;
+            const dx = A.x - B.x, dy = A.y - B.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = (A.r + B.r) * 1.12;
+            if (dist < minDist) {
+              const nx = dist > 0.1 ? dx / dist : Math.cos(i * 1.7 + j);
+              const ny = dist > 0.1 ? dy / dist : Math.sin(i * 1.7 + j);
+              const overlap = minDist - dist;
+              const strength = (overlap / minDist) * 145;
+              const tx = -ny * 22, ty = nx * 22;
+
+              const aStatic = (A.state === 'burrowed' || A.state === 'in_coral' || A.state === 'in_seaweed' || A.state === 'eating');
+              const bStatic = (B.state === 'burrowed' || B.state === 'in_coral' || B.state === 'in_seaweed' || B.state === 'eating');
+
+              if (!aStatic) {
+                A.vx += (nx * strength + tx) * dt;
+                A.vy += (ny * strength + ty) * dt * (A.cfg.mode === 'crawl' ? 0.35 : 1);
+                A.x += nx * overlap * (bStatic ? 0.38 : 0.22);
+                if (A.cfg.mode !== 'crawl') A.y += ny * overlap * (bStatic ? 0.38 : 0.22);
+              }
+              if (!bStatic) {
+                B.vx -= (nx * strength + tx) * dt;
+                B.vy -= (ny * strength + ty) * dt * (B.cfg.mode === 'crawl' ? 0.35 : 1);
+                B.x -= nx * overlap * (aStatic ? 0.38 : 0.22);
+                if (B.cfg.mode !== 'crawl') B.y -= ny * overlap * (aStatic ? 0.38 : 0.22);
+              }
+            }
+          }
+        }
+
+        // 3. Integrate Positions, Wall Clamping & Render SVG Transforms
+        for (let i = 0; i < agents.length; i++) {
+          const a = agents[i];
+          if (a.state !== 'dragging') {
+            const curSpd = Math.hypot(a.vx, a.vy);
+            const maxSpd = a.cfg.spd * 1.55;
+            if (curSpd > maxSpd) { a.vx = (a.vx / curSpd) * maxSpd; a.vy = (a.vy / curSpd) * maxSpd; }
+
+            a.x += a.vx * dt;
+            a.y += a.vy * dt;
+
+            const padX = Math.max(38, a.r * 0.9);
+            if (a.x < padX) { a.x = padX; a.vx = Math.abs(a.vx) * 0.7; }
+            if (a.x > 880 - padX) { a.x = 880 - padX; a.vx = -Math.abs(a.vx) * 0.7; }
+            const floorY = (a.state === 'go_burrow' || a.state === 'burrowed') ? 414 : (a.state === 'go_cave' || a.state === 'in_cave' ? 392 : a.cfg.maxY);
+            const ceilY = (a.state === 'go_cave' || a.state === 'in_cave') ? Math.min(a.cfg.minY, 330) : a.cfg.minY;
+            if (a.y < ceilY) { a.y = ceilY; a.vy = Math.abs(a.vy) * 0.5; }
+            if (a.y > floorY) { a.y = floorY; a.vy = -Math.abs(a.vy) * 0.5; }
+
+            if (Math.abs(a.vx) > 5) a.facing = a.vx > 0 ? 1 : -1;
+          }
+
+          aquaRuntime[a.id] = { x: a.x, y: a.y };
+
+          let bobY = 0, nibX = 0, rot = 0, op = 1;
+          if (a.state === 'eating') {
+            nibX = Math.sin(a.wiggleTime * 7.5) * 4.5 * a.facing;
+            bobY = Math.sin(a.wiggleTime * 4) * 2.5;
+            rot = Math.sin(a.wiggleTime * 7.5) * 7;
+          } else if (a.state === 'burrowed') {
+            if (a.wiggleTime < 0.85) nibX = Math.sin(a.wiggleTime * 30) * 4.5;
+            bobY = a.burrowAmt * 11;
+          } else if (a.state === 'in_cave') {
+            const peek = 0.22 + 0.42 * (0.5 + 0.5 * Math.sin(a.wiggleTime * 1.9));
+            op = 1 - a.caveAmt * (1 - peek);
+            bobY = Math.sin(nowSec * 2 + a.phase) * 2;
+          } else if (a.state === 'in_coral' || a.state === 'in_seaweed') {
+            nibX = Math.sin(a.wiggleTime * 1.7) * 5;
+            bobY = Math.sin(a.wiggleTime * 2.4 + a.phase) * 3;
+          } else if (a.cfg.mode === 'crawl') {
+            const moving = Math.hypot(a.vx, a.vy) > 3;
+            rot = moving ? Math.sin(nowSec * 9 + a.phase) * 6 : 0;
+            bobY = moving ? Math.abs(Math.sin(nowSec * 9 + a.phase)) * -2 : 0;
+          } else if (a.cfg.mode === 'float') {
+            bobY = Math.sin(nowSec * 2.4 + a.phase) * 5.5;
+            rot = Math.sin(nowSec * 1.6 + a.phase) * 5;
+          } else {
+            bobY = Math.sin(nowSec * 3.2 + a.phase) * 3.2;
+            const targetTilt = Math.max(-18, Math.min(18, (a.vy / (a.cfg.spd || 40)) * 16));
+            a.tilt += (targetTilt - a.tilt) * Math.min(1, dt * 6);
+            rot = a.cfg.flip ? a.tilt : Math.max(-16, Math.min(16, a.vx * 0.22));
+          }
+
+          const sc = a.cfg.scale * (1 - a.caveAmt * 0.34);
+          const fx = a.cfg.flip ? a.facing : 1;
+
+          a.el.setAttribute('transform', `translate(${(a.x + nibX).toFixed(1)},${(a.y + bobY).toFixed(1)})`);
+          if (a.bodyEl) {
+            a.bodyEl.setAttribute('transform', `scale(${(fx * sc).toFixed(3)},${sc.toFixed(3)}) rotate(${rot.toFixed(1)})`);
+            a.bodyEl.setAttribute('opacity', op.toFixed(2));
+          }
+          if (a.moundEl) {
+            a.moundEl.setAttribute('opacity', a.burrowAmt > 0.02 ? a.burrowAmt.toFixed(2) : '0');
+          }
+        }
+
+        // 4. Update Particles (Bubbles, Sand Puffs, Seaweed Nibbles)
+        for (let p = particles.length - 1; p >= 0; p--) {
+          const pt = particles[p];
+          pt.age += dt;
+          if (pt.age >= pt.life) {
+            pt.el.remove();
+            particles.splice(p, 1);
+            continue;
+          }
+          pt.vy += pt.gravity * dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          const fade = Math.max(0, 1 - pt.age / pt.life);
+          pt.el.setAttribute('cx', pt.x.toFixed(1));
+          pt.el.setAttribute('cy', pt.y.toFixed(1));
+          pt.el.setAttribute('opacity', fade.toFixed(2));
+        }
+
+        aquaRaf = requestAnimationFrame(step);
+      }
+      aquaRaf = requestAnimationFrame(step);
     }
 
     function renderTreehouse() {
+      stopAquaSim();
       const vi = S.lang === 'vi';
+      const isRainbow = S.equipped.includes('sand_rainbow');
       const sandItem = AQUA_ITEMS.find(i => i.layer === 'sand' && S.equipped.includes(i.id));
       const defaultSand = `<path d="M0,362 Q220,338 440,356 T880,348 L880,440 L0,440 Z" fill="#FDE68A"/><path d="M0,390 Q240,372 480,390 T880,382 L880,440 L0,440 Z" fill="#FCD34D" opacity="0.7"/>`;
       const sandSVG = sandItem ? sandItem.svg : defaultSand;
-      const backSVG = AQUA_ITEMS.filter(i => i.layer === 'back' && S.equipped.includes(i.id)).map(i => wrapAquaDrag(i.id, i.svg)).join('');
-      const swimSVG = AQUA_ITEMS.filter(i => i.layer === 'swim' && S.equipped.includes(i.id)).map(i => wrapAquaDrag(i.id, i.svg)).join('');
-      const frontSVG = AQUA_ITEMS.filter(i => i.layer === 'front' && S.equipped.includes(i.id)).map(i => wrapAquaDrag(i.id, i.svg)).join('');
+
+      const decorOrder = ['cave', 'seaweed_kelp', 'coral_red', 'coral_brain', 'bubbles', 'coral_pink', 'seaweed_fern'];
+      const decorSVG = decorOrder
+        .filter(id => S.equipped.includes(id))
+        .map(id => {
+          const it = AQUA_ITEMS.find(x => x.id === id);
+          return it ? wrapDecorDrag(it.id, it.svg) : '';
+        }).join('');
+
+      const moundSVG = sandMoundMarkup(isRainbow);
+      const creatureSVG = AQUA_ITEMS
+        .filter(i => AQUA_CREATURE_CFG[i.id] && S.equipped.includes(i.id))
+        .map(it => `<g id="ac-${it.id}" class="aqua-creature" data-aid="${it.id}" style="cursor:grab;touch-action:none">
+          <g class="ac-body"><g transform="translate(-50,-50)">${it.svg}</g></g>
+          <g class="ac-mound" opacity="0" pointer-events="none">${moundSVG}</g>
+        </g>`).join('');
 
       const eqCount = AQUA_ITEMS.filter(i => S.equipped.includes(i.id)).length;
-      const hasCustomPos = S.aquaPos && Object.keys(S.aquaPos).length > 0;
       const cats = [
         ['all', vi ? `🌊 Tất cả (${AQUA_ITEMS.length})` : `🌊 All (${AQUA_ITEMS.length})`],
         ['big', vi ? '🦈 Thú Biển Lớn' : '🦈 Big Sea Life'],
@@ -2412,7 +2957,7 @@
           <div class="card-jungle rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-sky-900">🐠 ${vi ? 'Bể Cá Đại Dương Của Khỉ Milo' : "Milo's Ocean Aquarium"}</h2>
-              <p class="text-xs sm:text-sm font-bold text-sky-700">${vi ? `Đang thả: ${eqCount}/${AQUA_ITEMS.length} • ✋ Nắm kéo từng vật phẩm trong bể để sắp xếp vị trí tự do!` : `In tank: ${eqCount}/${AQUA_ITEMS.length} • ✋ Drag any item inside the tank to rearrange!`}</p>
+              <p class="text-xs sm:text-sm font-bold text-sky-700">${vi ? `Đang thả: ${eqCount}/${AQUA_ITEMS.length} • Sinh vật tự bơi bò, ăn rong, vùi cát, chui hang & nấp san hô • ✋ Kéo thả tự do!` : `In tank: ${eqCount}/${AQUA_ITEMS.length} • Creatures swim, graze, burrow & hide • ✋ Drag to rearrange!`}</p>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="App.resetAquaPos()" class="btn-3d btn-sm px-3 py-2 rounded-2xl bg-sky-100 border-2 border-sky-300 text-sky-900 font-extrabold text-xs sm:text-sm">🔄 ${vi ? 'Đặt lại vị trí' : 'Reset Layout'}</button>
@@ -2459,17 +3004,17 @@
               <!-- Seabed Sand -->
               ${sandSVG}
 
-              <!-- Back Decorations (Draggable) -->
-              ${backSVG}
+              <!-- Layer for Creatures Hiding Behind Corals & Seaweed -->
+              <g id="aqua-layer-hidden"></g>
 
-              <!-- Diver Milo (Draggable) -->
-              ${wrapAquaDrag('milo_diver', miloDiverSVG())}
+              <!-- Draggable Reef Decorations (Cave, Corals, Seaweed, Bubbles) -->
+              <g id="aqua-layer-decor">${decorSVG}</g>
 
-              <!-- Swimming Creatures (Draggable) -->
-              ${swimSVG}
+              <!-- Active Swimming, Crawling, Burrowing & Cave-Entering Creatures -->
+              <g id="aqua-layer-creatures">${creatureSVG}</g>
 
-              <!-- Front Decorations & Bottom Creatures (Draggable) -->
-              ${frontSVG}
+              <!-- Dynamic FX Layer (Bubbles, Sand Puffs, Seaweed Nibbles) -->
+              <g id="aqua-layer-fx" pointer-events="none"></g>
 
               <!-- Glass Tank Reflection Highlight -->
               <path d="M18,22 L42,22 L28,175 L14,175 Z" fill="#FFFFFF" opacity="0.14" pointer-events="none"/>
@@ -2502,7 +3047,7 @@
           </div>
         </div>`;
 
-      bindAquariumDrag();
+      initAndStartAquaSim();
     }
 
     function renderModals() {
@@ -2635,10 +3180,10 @@
       rw() { roundWin(); },
       rx(el) { roundWrong(el); },
       setAquaTab(k) { SFX.pop(); S.aquaTab = k; renderTreehouse(); },
-      resetAquaPos() { SFX.pop(); S.aquaPos = {}; saveState(); renderTreehouse(); },
+      resetAquaPos() { SFX.pop(); S.aquaPos = {}; aquaRuntime = {}; saveState(); renderTreehouse(); },
       tapCreature(id) {
         SFX.pop();
-        const it = id === 'milo_diver' ? { id } : AQUA_ITEMS.find(x => x.id === id);
+        const it = AQUA_ITEMS.find(x => x.id === id);
         if (it && S.voiceOn && S.lang === 'vi') Voice.playClip(pickPraiseKey(), { remember: false });
       },
       buyItem(id) {
