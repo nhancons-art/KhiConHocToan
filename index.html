@@ -1504,6 +1504,558 @@
       .sm3d-clear-btn { font-size: 0.85rem; padding: 0.45rem 0.9rem; }
     }
 
+
+    /* === XE CÚT KÍT THU HOẠCH: 2.5D PIXAR ORCHARD STAGE (FULL-BLEED DESKTOP & MOBILE) === */
+    .ct3d-wrap {
+      width: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .ct3d-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38BDF8 0%, #86EFAC 100%);
+      user-select: none;
+    }
+    .ct3d-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    /* Thanh công thức dạng biển gỗ treo ở phía trên bầu trời */
+    .ct3d-hud {
+      position: absolute;
+      top: 2.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: clamp(3px, 0.7vw, 7px);
+      max-width: 96%;
+      padding: clamp(4px, 0.7vw, 7px) clamp(8px, 1.3vw, 14px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 253, 245, 0.96) 0%, rgba(254, 243, 199, 0.96) 100%);
+      border: 2.5px solid #D97706;
+      box-shadow: inset 0 2.5px 0 #FFFFFF, 0 4px 0 rgba(146, 64, 14, 0.42), 0 10px 20px rgba(45, 20, 5, 0.28);
+    }
+    .ct3d-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px clamp(6px, 1vw, 10px);
+      border-radius: 9999px;
+      font-weight: 900;
+      font-size: clamp(0.76rem, 1.65vw, 1.18rem);
+      line-height: 1.15;
+      white-space: nowrap;
+      border: 2px solid transparent;
+      transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease;
+    }
+    .ct3d-pill-dim {
+      background: rgba(241, 245, 249, 0.9);
+      border-color: #CBD5E1;
+      color: #94A3B8;
+      opacity: 0.75;
+    }
+    .ct3d-pill-a {
+      background: linear-gradient(180deg, #FEF9C3, #FDE047);
+      border-color: #CA8A04;
+      color: #713F12;
+    }
+    .ct3d-pill-add {
+      background: linear-gradient(180deg, #D1FAE5, #6EE7B7);
+      border-color: #059669;
+      color: #064E3B;
+    }
+    .ct3d-pill-sub {
+      background: linear-gradient(180deg, #FFE4E6, #FDA4AF);
+      border-color: #E11D48;
+      color: #881337;
+    }
+    .ct3d-pill-ans {
+      background: linear-gradient(180deg, #EDE9FE, #C4B5FD);
+      border-color: #7C3AED;
+      color: #4C1D95;
+      min-width: clamp(28px, 3.6vw, 44px);
+      justify-content: center;
+    }
+    .ct3d-pill-win {
+      background: linear-gradient(180deg, #34D399, #059669);
+      border-color: #065F46;
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+    .ct3d-pill-ico {
+      width: clamp(16px, 2.2vw, 24px);
+      height: clamp(16px, 2.2vw, 24px);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .ct3d-arrow {
+      font-weight: 900;
+      color: #B45309;
+      font-size: clamp(0.7rem, 1.3vw, 1rem);
+    }
+    .ct3d-replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px clamp(7px, 1vw, 10px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #E0F2FE, #7DD3FC);
+      border: 2px solid #0284C7;
+      color: #0C4A6E;
+      font-weight: 900;
+      font-size: clamp(0.68rem, 1.2vw, 0.92rem);
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #0369A1;
+      cursor: pointer;
+    }
+    .ct3d-replay-btn:active { transform: translateY(2px) scale(0.95); }
+    .ct3d-sub-hint {
+      position: absolute;
+      top: 13.8%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.94);
+      border: 2px solid #FEF08A;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.4vw, 0.98rem);
+      box-shadow: 0 4px 10px rgba(6, 78, 59, 0.35);
+      white-space: nowrap;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    /* Cây trái cây 3D tương tác ở giữa đồng cỏ */
+    .ct3d-tree-wrap {
+      position: absolute;
+      left: 33.5%;
+      top: 13.5%;
+      width: 27.5%;
+      aspect-ratio: 400 / 394;
+      z-index: 8;
+      transform-origin: 50% 92%;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .ct3d-tree-wrap.is-clickable {
+      cursor: pointer;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.92)) drop-shadow(0 8px 10px rgba(20, 45, 10, 0.38));
+      animation: ctTreePulse 1.5s ease-in-out infinite;
+    }
+    .ct3d-tree-wrap.is-clickable:hover {
+      transform: scale(1.04);
+    }
+    .ct3d-tree-wrap.is-shaking {
+      animation: ctTreeShake 0.45s ease-in-out infinite !important;
+    }
+    .ct3d-tree-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(20, 45, 10, 0.35));
+    }
+    .ct3d-tree-fruit {
+      position: absolute;
+      width: 15.5%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(20, 45, 10, 0.48));
+      transition: transform 0.36s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.32s ease;
+    }
+    .ct3d-tree-fruit.is-dropped {
+      transform: translateY(155%) scale(0.72) rotate(32deg);
+      opacity: 0;
+    }
+    .ct3d-tree-tag {
+      position: absolute;
+      left: 50%;
+      top: 1%;
+      transform: translateX(-50%);
+      padding: 2px clamp(7px, 1.1vw, 12px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #4ADE80, #16A34A);
+      border: 2.5px solid #FEF08A;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: clamp(0.76rem, 1.55vw, 1.15rem);
+      white-space: nowrap;
+      box-shadow: 0 4px 0 #14532D, 0 6px 12px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      animation: bob 1.4s ease-in-out infinite;
+    }
+    /* Chú Vẹt đuôi dài 3D (phép trừ -C) */
+    .ct3d-parrot {
+      position: absolute;
+      left: 69%;
+      top: 7%;
+      width: 19.5%;
+      aspect-ratio: 280 / 270;
+      z-index: 20;
+      pointer-events: none;
+      transition: left 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), top 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), transform 0.45s ease, opacity 0.35s ease;
+      filter: drop-shadow(0 8px 10px rgba(30, 15, 5, 0.35));
+    }
+    .ct3d-parrot.is-idle {
+      animation: ctParrotHover 2.2s ease-in-out infinite;
+    }
+    .ct3d-parrot.is-swoop {
+      left: 58.5%;
+      top: 33%;
+      transform: scale(1.08) rotate(-8deg);
+    }
+    .ct3d-parrot.is-away {
+      left: 84%;
+      top: -16%;
+      transform: scale(0.84) rotate(14deg);
+      opacity: 0;
+    }
+    .ct3d-parrot-bag {
+      position: absolute;
+      left: 16%;
+      bottom: -8%;
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      background: rgba(225, 29, 72, 0.92);
+      border: 2px solid #FEF08A;
+      border-radius: 9999px;
+      padding: 1px 7px;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: clamp(0.75rem, 1.5vw, 1.1rem);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.32);
+      white-space: nowrap;
+    }
+    /* Chú Sóc rừng 3D (phép cộng +C) */
+    .ct3d-squirrel {
+      position: absolute;
+      left: 69.5%;
+      top: 41.5%;
+      width: 14.5%;
+      aspect-ratio: 260 / 258;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 7px 8px rgba(30, 15, 5, 0.36));
+      transition: transform 0.25s ease;
+    }
+    .ct3d-squirrel.is-idle {
+      animation: bob 2.3s ease-in-out infinite;
+    }
+    .ct3d-squirrel.is-toss {
+      animation: ctSquirrelHop 0.42s ease-in-out infinite;
+    }
+    /* Khỉ Milo đẩy Xe Cút Kít gỗ 3D chạy dọc đường đất đỏ */
+    .ct3d-milo-rig {
+      position: absolute;
+      bottom: 8.5%;
+      width: 24.5%;
+      aspect-ratio: 380 / 362;
+      z-index: 16;
+      transition: left 0.68s cubic-bezier(0.45, 0.05, 0.35, 1);
+      pointer-events: none;
+    }
+    .ct3d-milo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .ct3d-milo-rig.is-moving .ct3d-milo-inner {
+      animation: ctMiloWalk 0.26s ease-in-out infinite;
+    }
+    .ct3d-milo-rig.is-win .ct3d-milo-inner {
+      animation: smCustDance 0.55s ease-in-out infinite;
+    }
+    .ct3d-milo-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 9px rgba(45, 22, 6, 0.44));
+    }
+    /* Khay chứa từng trái cây 3D thật xếp gọn trên thùng xe cút kít */
+    .ct3d-tray-fruits {
+      position: absolute;
+      left: 49.5%;
+      top: 39%;
+      width: 40%;
+      height: 26%;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap-reverse;
+      align-items: flex-end;
+      align-content: flex-start;
+      justify-content: center;
+      gap: 0px;
+      pointer-events: none;
+    }
+    .ct3d-cart-fruit {
+      width: 23.5%;
+      margin: -4% -2.5% 0;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 3px rgba(45, 20, 5, 0.45));
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .ct3d-cart-fruit.is-many {
+      width: 19.5%;
+      margin: -5% -2.8% 0;
+    }
+    /* Tấm bạt vải buộc dây đỏ 3D phủ thùng xe kèm dấu ? */
+    .ct3d-tarp-wrap {
+      position: absolute;
+      left: 45.5%;
+      top: 41.5%;
+      width: 47.5%;
+      aspect-ratio: 240 / 207;
+      z-index: 5;
+      pointer-events: none;
+      transform-origin: center bottom;
+      animation: ctTarpOn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .ct3d-tarp-wrap.is-pop {
+      animation: ctTarpPop 0.52s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+    }
+    .ct3d-tarp-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(45, 20, 5, 0.42));
+    }
+    .ct3d-tarp-q {
+      position: absolute;
+      left: 48%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      width: clamp(22px, 3.2vw, 36px);
+      height: clamp(22px, 3.2vw, 36px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FEF08A, #F59E0B);
+      border: 2.5px solid #78350F;
+      color: #451A03;
+      font-weight: 900;
+      font-size: clamp(0.88rem, 1.8vw, 1.35rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .ct3d-count-tag {
+      position: absolute;
+      left: 69%;
+      top: 23%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 1px clamp(6px, 1vw, 10px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FEF08A, #F59E0B);
+      border: 2px solid #78350F;
+      color: #451A03;
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.35vw, 1rem);
+      white-space: nowrap;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    }
+    .ct3d-dust {
+      position: absolute;
+      left: 74%;
+      bottom: 3%;
+      z-index: 1;
+      font-size: clamp(0.85rem, 1.7vw, 1.25rem);
+      opacity: 0.85;
+      animation: ctDustPuff 0.45s ease-out infinite;
+    }
+    .ct3d-float-fx {
+      position: absolute;
+      z-index: 28;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-weight: 900;
+      font-size: clamp(1rem, 2.3vw, 1.65rem);
+      color: #FFFFFF;
+      border: 2.5px solid #FEF08A;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      animation: ctFloatBadge 0.95s ease-out forwards;
+    }
+    .ct3d-vip-pill {
+      position: absolute;
+      left: 2.5%;
+      bottom: 4%;
+      z-index: 22;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FEF08A, #F59E0B);
+      border: 2px solid #92400E;
+      color: #451A03;
+      font-weight: 900;
+      font-size: clamp(0.68rem, 1.25vw, 0.9rem);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+    }
+    /* Thanh điều khiển & 4 bảng gỗ đáp án 3D gắn liền dưới sân khấu (không che hình!) */
+    .ct3d-dock {
+      background:
+        repeating-linear-gradient(90deg, rgba(69, 26, 3, 0.14) 0px, rgba(69, 26, 3, 0.14) 2px, transparent 2px, transparent 34px),
+        linear-gradient(180deg, #B45309 0%, #92400E 55%, #78350F 100%);
+      border-top: 4px solid #FBBF24;
+      padding: 0.75rem 0.9rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 92px;
+      gap: 0.5rem;
+    }
+    .ct3d-cta-btn {
+      padding: 0.62rem 1.7rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 55%, #15803D 100%);
+      border: 3px solid #FEF08A;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      text-shadow: 0 2px 3px rgba(5, 46, 22, 0.65);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #14532D, 0 10px 18px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .ct3d-cta-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.06); }
+    .ct3d-cta-btn:active { transform: translateY(3px) scale(0.96); }
+    .ct3d-cta-amber {
+      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 55%, #D97706 100%);
+      border-color: #FFFFFF;
+      color: #451A03;
+      text-shadow: none;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75), 0 5px 0 #92400E, 0 10px 18px rgba(0, 0, 0, 0.34);
+    }
+    .ct3d-choices {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+    .ct3d-ans-btn {
+      padding: 0.58rem 0.5rem;
+      border-radius: 1.1rem;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FDE68A 100%);
+      border: 3px solid #F59E0B;
+      color: #451A03;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: inset 0 3px 0 #FFFFFF, 0 5px 0 #78350F, 0 10px 16px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
+    }
+    .ct3d-ans-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.04); }
+    .ct3d-ans-btn:active { transform: translateY(3px) scale(0.95); }
+    .ct3d-status-note {
+      color: #FEF3C7;
+      font-weight: 800;
+      font-size: clamp(0.82rem, 1.6vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes ctTreePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    @keyframes ctTreeShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-4.5deg) scale(1.02); }
+      40% { transform: rotate(4.5deg) scale(1.02); }
+      60% { transform: rotate(-3.5deg); }
+      80% { transform: rotate(3.5deg); }
+    }
+    @keyframes ctMiloWalk {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    @keyframes ctParrotHover {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    @keyframes ctSquirrelHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06) rotate(-4deg); }
+    }
+    @keyframes ctTarpOn {
+      0% { transform: translateY(-28px) scale(1.12); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes ctTarpPop {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(-62px) rotate(18deg) scale(1.12); opacity: 0; }
+    }
+    @keyframes ctDustPuff {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0.85; }
+      100% { transform: translate(-18px, -10px) scale(1.25); opacity: 0; }
+    }
+    @keyframes ctFloatBadge {
+      0% { transform: translate(-50%, 6px) scale(0.6); opacity: 0; }
+      22% { transform: translate(-50%, -6px) scale(1.12); opacity: 1; }
+      100% { transform: translate(-50%, -34px) scale(1); opacity: 0; }
+    }
+
+    /* Responsive trên điện thoại dọc (< 600px): khung cảnh rộng rõ nét, 4 đáp án lưới 2x2 to dễ bấm */
+    @media (max-width: 599px) {
+      .ct3d-stage {
+        aspect-ratio: 160 / 112;
+        min-height: 235px;
+      }
+      .ct3d-hud {
+        top: 2%;
+        padding: 3px 7px;
+        gap: 3px;
+      }
+      .ct3d-tree-wrap {
+        left: 31%;
+        top: 15%;
+        width: 31%;
+      }
+      .ct3d-milo-rig {
+        bottom: 6%;
+        width: 29%;
+      }
+      .ct3d-parrot {
+        width: 23%;
+      }
+      .ct3d-squirrel {
+        width: 18%;
+        top: 42%;
+      }
+      .ct3d-choices {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.55rem;
+      }
+      .ct3d-ans-btn {
+        padding: 0.72rem 0.5rem;
+        font-size: 1.75rem;
+      }
+      .ct3d-dock {
+        padding: 0.7rem 0.75rem 0.9rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .w3d-cloud, .w3d-sun, .w3d-spark, .math-cube-3d, .bubble-3d { animation: none !important; }
     }</style>
@@ -1530,7 +2082,7 @@
     <div id="milo-splash" style="margin:auto;padding:28px 24px;max-width:340px;width:90%;background:linear-gradient(180deg,#FFFDF7,#FFF7E0);border:3px solid #FDE68A;border-radius:28px;text-align:center;box-shadow:inset 0 4px 0 #FFF,0 8px 0 rgba(180,128,36,0.28),0 22px 40px rgba(6,78,59,0.28);">
       <div style="font-size:60px;line-height:1.1;margin-bottom:8px;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.18));">🐒</div>
       <div style="font-size:23px;font-weight:900;color:#065F46;margin-bottom:6px;">Khỉ Con Học Toán</div>
-      <div style="font-size:14px;font-weight:700;color:#047857;">Đang mở khu rừng phép tính... (v19)</div>
+      <div style="font-size:14px;font-weight:700;color:#047857;">Đang mở khu rừng phép tính... (v20)</div>
     </div>
   </div>
   <script>
@@ -1841,11 +2393,14 @@
             document.head.appendChild(s);
             setTimeout(() => { if (!settled) finish(this.ingestExternalPack()); }, 15000);
           };
-          // Ưu tiên nhường toàn bộ băng thông iPhone cho art-pack.js (ảnh 3D) tải xong trước
-          if (typeof ArtPack !== 'undefined' && ArtPack.state === 'loading' && ArtPack._promise) {
+          // Ưu tiên nhường toàn bộ băng thông iPhone cho gói ảnh 3D (art-pack.js / cart-art.js) tải xong trước
+          const activeArtP =
+            (typeof ArtPack !== 'undefined' && ArtPack.state === 'loading' && ArtPack._promise) ? ArtPack._promise :
+            ((typeof CartArt !== 'undefined' && CartArt.state === 'loading' && CartArt._promise) ? CartArt._promise : null);
+          if (activeArtP) {
             let started = false;
             const go = () => { if (!started) { started = true; injectScript(); } };
-            ArtPack._promise.then(go, go);
+            activeArtP.then(go, go);
             setTimeout(go, 4500);
           } else {
             injectScript();
@@ -2287,6 +2842,109 @@
       },
       get(scene, key) {
         return (this.data && this.data[scene] && this.data[scene][key]) || '';
+      }
+    };
+
+    /* =========================================================================
+       3C. 3D CART ART PACK LOADER (cart-art.js — ON-DEMAND + INDEXEDDB + SAFE RETRY)
+       ========================================================================= */
+    const CartArt = {
+      data: null,
+      state: 'idle', // idle | loading | ready | error
+      _promise: null,
+      _dbKey: 'cart_v20',
+      ingest() {
+        if (this.data && this.data.cart) {
+          this.state = 'ready';
+          return true;
+        }
+        if (window.__MILO_CART_ART__ && window.__MILO_CART_ART__.cart) {
+          this.data = window.__MILO_CART_ART__;
+          this.state = 'ready';
+          return true;
+        }
+        return false;
+      },
+      _openDB() {
+        return new Promise((res, rej) => {
+          try {
+            if (!('indexedDB' in window)) return rej(new Error('no idb'));
+            const req = indexedDB.open('MiloCartArtCacheV1', 1);
+            req.onupgradeneeded = e => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('packs')) db.createObjectStore('packs');
+            };
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          } catch (e) { rej(e); }
+        });
+      },
+      async _readCache() {
+        try {
+          const db = await this._openDB();
+          return await new Promise(res => {
+            const tx = db.transaction('packs', 'readonly');
+            const req = tx.objectStore('packs').get(this._dbKey);
+            req.onsuccess = () => res(req.result || null);
+            req.onerror = () => res(null);
+          });
+        } catch (e) { return null; }
+      },
+      async _writeCache(obj) {
+        try {
+          const db = await this._openDB();
+          await new Promise(res => {
+            const tx = db.transaction('packs', 'readwrite');
+            tx.objectStore('packs').put(obj, this._dbKey);
+            tx.oncomplete = res; tx.onerror = res;
+          });
+        } catch (e) {}
+      },
+      load({ forceRetry = false } = {}) {
+        if (this.ingest()) return Promise.resolve(true);
+        if (this._promise && !forceRetry) return this._promise;
+        this.state = 'loading';
+        const p = (async () => {
+          if (!forceRetry) {
+            const cached = await this._readCache();
+            if (cached && cached.cart) {
+              this.data = cached;
+              window.__MILO_CART_ART__ = cached;
+              this.state = 'ready';
+              return true;
+            }
+          }
+          return await new Promise(resolve => {
+            let settled = false;
+            const finish = ok => {
+              if (settled) return;
+              settled = true;
+              this.state = ok ? 'ready' : 'error';
+              if (!ok) {
+                this._promise = null;
+              } else if (this.data) {
+                this._writeCache(this.data);
+              }
+              resolve(ok);
+            };
+            window.__onMiloCartArtLoaded = () => finish(this.ingest());
+            const prev = document.getElementById('milo-cart-art-script');
+            if (prev) prev.remove();
+            const s = document.createElement('script');
+            s.id = 'milo-cart-art-script';
+            s.src = forceRetry ? ('cart-art.js?v=20&r=' + Date.now()) : 'cart-art.js?v=20';
+            s.async = true;
+            s.onload = () => { if (!settled) finish(this.ingest()); };
+            s.onerror = () => finish(false);
+            document.head.appendChild(s);
+            setTimeout(() => { if (!settled) finish(this.ingest()); }, 10000);
+          });
+        })();
+        this._promise = p;
+        return p;
+      },
+      get(key) {
+        return (this.data && this.data.cart && this.data.cart[key]) || '';
       }
     };
 
@@ -2843,7 +3501,7 @@
               <div class="w-11 h-11 icon-cube-3d bg-gradient-to-b from-amber-300 to-amber-500 p-0.5">${miloSVG('idle')}</div>
               <div>
                 <div class="text-lg sm:text-2xl font-black text-white leading-none drop-shadow">${vi ? 'Khỉ Con Học Toán' : 'Monkey Math'}</div>
-                <div class="text-[11px] font-bold text-amber-200 hidden sm:block">${vi ? 'v19 • Giọng Nữ Miền Nam' : 'v19 • Monkey Math Adventure'}</div>
+                <div class="text-[11px] font-bold text-amber-200 hidden sm:block">${vi ? 'v20 • Giọng Nữ Miền Nam' : 'v20 • Monkey Math Adventure'}</div>
               </div>
             </button>
 
@@ -3109,7 +3767,7 @@
             </button>
           </div>
 
-          ${c.eng === 'smoothie' ? `
+          ${(c.eng === 'smoothie' || c.eng === 'cart') ? `
           <div class="card-jungle rounded-[2rem] overflow-hidden">
             <div class="p-3 sm:p-4 pb-2.5">
               <div class="coach-3d flex items-center gap-3 rounded-3xl p-2.5 sm:p-3">
@@ -3691,42 +4349,409 @@
       }
     }
 
-    /* (5) XE CÚT KÍT THU HOẠCH */
+    /* (5) XE CÚT KÍT THU HOẠCH — 3D PIXAR INTERACTIVE 3-STAGE JOURNEY (v20) */
     function engCart() {
       const vi = S.lang === 'vi';
-      const A = 2 + Math.floor(Math.random() * 5), B = 1 + Math.floor(Math.random() * (10 - A)), mid = A + B;
-      const isSub = mid >= 3 && Math.random() < 0.75;
-      const C = isSub ? (1 + Math.floor(Math.random() * (mid - 1))) : Math.floor(Math.random() * (10 - mid + 1));
-      const ans = isSub ? mid - C : mid + C;
-      const choices = makeChoices(ans, 0, 10, 4);
-      let open = false;
-      setPrompt(vi ? `Xe có ${A} trái, thêm ${B} trái, rồi ${isSub ? `vẹt lấy bớt ${C} trái` : `nhặt thêm ${C} trái`}. Còn mấy trái?` : `Start ${A}, add ${B}, ${isSub ? 'lose' : 'add'} ${C}. How many left?`, 'inst_cart');
+      const mySession = S.cur;
+      const roundIdx = S.cur.round;
+      const isVip = roundIdx === S.cur.total - 1;
+      const isGrade2 = S.cur.skill === 'grade12';
+      const maxCap = isGrade2 ? 15 : 10;
+
+      // Sinh phép toán 2 bước chuẩn lớp 1 (0–10) hoặc lớp 2 (0–15)
+      const A = isGrade2 ? (4 + Math.floor(Math.random() * 5)) : (2 + Math.floor(Math.random() * 5));
+      const maxB = Math.max(1, Math.min(6, maxCap - A));
+      const B = 1 + Math.floor(Math.random() * maxB);
+      const mid = A + B;
+      const canAdd = mid <= maxCap - 1;
+      const isSub = !canAdd || (mid >= 3 && Math.random() < 0.7);
+      const C = isSub
+        ? (1 + Math.floor(Math.random() * Math.max(1, mid - (roundIdx < 2 ? 1 : 0))))
+        : (1 + Math.floor(Math.random() * Math.min(isGrade2 ? 5 : 4, maxCap - mid)));
+      const ans = isSub ? (mid - C) : (mid + C);
+      const choices = makeChoices(ans, 0, Math.max(maxCap, ans + 2), 4);
+
+      const FRUITS = [
+        { key: 'f_banana', ico: '🍌', vi: 'chuối', en: 'bananas' },
+        { key: 'f_apple',  ico: '🍎', vi: 'táo',   en: 'apples' },
+        { key: 'f_mango',  ico: '🥭', vi: 'xoài',  en: 'mangoes' },
+        { key: 'f_orange', ico: '🍊', vi: 'cam',   en: 'oranges' },
+        { key: 'f_banana', ico: '🍌', vi: 'chuối vàng', en: 'golden bananas' }
+      ];
+      const fr = isVip ? FRUITS[4] : FRUITS[roundIdx % 4];
+
+      // Các vị trí treo trái cây trên tán cây 3D (tối đa 6 trái rải đều tự nhiên)
+      const CANOPY_SPOTS = [
+        { x: 24, y: 24 }, { x: 46, y: 17 }, { x: 65, y: 26 },
+        { x: 31, y: 40 }, { x: 54, y: 36 }, { x: 70, y: 43 }
+      ];
+
+      // phase: 'start' | 'move_tree' | 'at_tree' | 'shaking' | 'move_evt' | 'event' | 'move_barn' | 'ask' | 'win'
+      let phase = 'start';
+      let cartCount = A;
+      let droppedCount = 0;
+      let tarpOn = false;
+      let tarpPop = false;
+      let parrotState = 'idle'; // idle | swoop | away
+      let squirrelState = 'idle'; // idle | toss
+      let floatFx = null;
+      let showMidHint = false;
+      let useLite = false;
+      let artErr = false;
+
+      const promptVi = isVip
+        ? `👑 Chuyến Chuối Vàng VIP (+5 🍌)! Xe có ${A} trái, hái thêm ${B} trái, rồi ${isSub ? `vẹt gắp bớt ${C} trái` : `sóc tung thêm ${C} trái`}. Còn mấy trái?`
+        : `Xe có ${A} trái ${fr.vi}, hái thêm ${B} trái, rồi ${isSub ? `vẹt lấy bớt ${C} trái` : `sóc tặng thêm ${C} trái`}. Còn mấy trái?`;
+      const promptEn = isVip
+        ? `👑 VIP Golden Bananas (+5 🍌)! Start ${A}, pick ${B}, then ${isSub ? `parrot takes ${C}` : `squirrel adds ${C}`}. How many left?`
+        : `Cart has ${A} ${fr.en}, pick ${B} more, then ${isSub ? `parrot takes ${C}` : `squirrel adds ${C}`}. How many left?`;
+      setPrompt(vi ? promptVi : promptEn, 'inst_cart', promptEn);
 
       const root = document.getElementById('eng-root');
-      function draw(step) {
-        const pos = ['8%', '38%', '68%', '78%'][step];
-        root.innerHTML = `<div class="w-full max-w-2xl space-y-4">
-          <div class="flex flex-wrap items-center justify-center gap-2 font-extrabold text-xl">
-            <span class="px-3 py-1 rounded-xl bg-amber-100 border-2 border-amber-400">🍌 ${A}</span>➔
-            <span class="px-3 py-1 rounded-xl border-2 ${step >= 1 ? 'bg-emerald-100 border-emerald-400' : 'bg-slate-100 text-slate-400'}">🌴 +${B}</span>➔
-            <span class="px-3 py-1 rounded-xl border-2 ${step >= 2 ? (isSub ? 'bg-rose-100 border-rose-400' : 'bg-emerald-100 border-emerald-400') : 'bg-slate-100 text-slate-400'}">${isSub ? '🦜 −' : '🌴 +'}${C}</span>=
+      let cartTimers = [];
+      function cTime(fn, ms) {
+        const id = safeTimeout(() => { if (S.cur === mySession) fn(); }, ms);
+        cartTimers.push(id);
+        return id;
+      }
+      function clearCartTimers() {
+        cartTimers.forEach(clearTimeout);
+        cartTimers = [];
+      }
+
+      function miloLeftPct() {
+        if (phase === 'start') return '6%';
+        if (phase === 'move_tree' || phase === 'at_tree' || phase === 'shaking') return '33%';
+        if (phase === 'move_evt' || phase === 'event') return '52%';
+        return '67%';
+      }
+
+      function drawLite() {
+        const stepNum = (phase === 'start' || phase === 'move_tree') ? 0 : ((phase === 'at_tree' || phase === 'shaking') ? 1 : ((phase === 'move_evt' || phase === 'event') ? 2 : 3));
+        const pos = ['8%', '36%', '62%', '76%'][stepNum];
+        const open = (phase === 'win');
+        root.innerHTML = `<div class="p-4 sm:p-6 bg-gradient-to-b from-sky-50 to-emerald-50 space-y-4">
+          <div class="flex flex-wrap items-center justify-center gap-2 font-extrabold text-lg sm:text-xl">
+            <span class="px-3 py-1 rounded-xl bg-amber-100 border-2 border-amber-400">${fr.ico} ${A}</span>➔
+            <span class="px-3 py-1 rounded-xl border-2 ${stepNum >= 1 ? 'bg-emerald-100 border-emerald-400 text-emerald-900' : 'bg-slate-100 text-slate-400'}">🌳 +${B}</span>➔
+            <span class="px-3 py-1 rounded-xl border-2 ${stepNum >= 2 ? (isSub ? 'bg-rose-100 border-rose-400 text-rose-900' : 'bg-emerald-100 border-emerald-400 text-emerald-900') : 'bg-slate-100 text-slate-400'}">${isSub ? '🦜 −' : '🐿️ +'}${C}</span>=
             <span class="px-3.5 py-1 rounded-xl bg-violet-100 border-2 border-violet-400 text-violet-900">${open ? ans : '?'}</span>
-            <button onclick="App.replayCart()" class="btn-3d btn-sm px-3 py-1 rounded-xl bg-sky-100 border-2 border-sky-300 text-sm">🔄 ${vi ? 'Xem lại' : 'Replay'}</button>
+            <button type="button" onclick="App.replayCart()" class="btn-3d btn-sm px-3 py-1 rounded-xl bg-sky-100 border-2 border-sky-300 text-sm">🔄 ${vi ? 'Xem lại' : 'Replay'}</button>
           </div>
           <div class="board-3d-panel relative w-full h-32 rounded-3xl bg-gradient-to-b from-sky-100 to-emerald-200 border-2 border-emerald-400 overflow-hidden">
-            <div style="left:${pos};transition:left 0.6s ease" class="absolute bottom-3 flex flex-col items-center">
-              <div class="px-2 py-0.5 rounded-full bg-amber-400 border border-amber-700 text-xs font-extrabold">${step < 3 ? (step === 0 ? A : (step === 1 ? mid : ans)) : (open ? `🍌×${ans}` : '📦 ?')}</div>
-              <div class="text-4xl">🛒🐒</div>
+            <div style="left:${pos};transition:left 0.55s ease" class="absolute bottom-3 flex flex-col items-center">
+              <div class="px-2 py-0.5 rounded-full bg-amber-400 border border-amber-700 text-xs font-extrabold">${stepNum < 3 ? `${fr.ico}×${cartCount}` : (open ? `${fr.ico}×${ans}` : '📦 ?')}</div>
+              <div class="text-4xl">🐒🛒</div>
             </div>
           </div>
-          <div class="grid grid-cols-4 gap-3 max-w-md mx-auto">
-            ${choices.map(v => `<button onclick="App.ansCart(${v},this)" class="btn-3d tilt-3d py-3.5 rounded-2xl bg-amber-100 border-2 border-amber-400 font-black text-3xl text-amber-950">${v}</button>`).join('')}
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-md mx-auto">
+            ${choices.map(v => `<button type="button" onclick="App.ansCart(${v},this)" class="btn-3d py-3.5 rounded-2xl bg-amber-100 border-2 border-amber-400 font-black text-3xl text-amber-950">${v}</button>`).join('')}
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="App.retryCartArt()" class="btn-3d btn-sm px-4 py-1.5 rounded-full bg-sky-100 border-2 border-sky-400 text-sky-900 font-extrabold text-xs">🎨 ${vi ? 'Tải lại ảnh 3D' : 'Load 3D Art'}</button>
           </div>
         </div>`;
       }
-      App.replayCart = () => { draw(0); safeTimeout(() => { SFX.pop(); draw(1); }, 600); safeTimeout(() => { SFX.pop(); draw(2); }, 1250); safeTimeout(() => draw(3), 1900); };
-      App.ansCart = (v, btn) => { if (S.cur.locked) return; if (v === ans) { open = true; draw(3); roundWin(); } else roundWrong(btn); };
-      App.replayCart();
+
+      function draw() {
+        if (useLite) { drawLite(); return; }
+
+        if (!CartArt.ingest()) {
+          if (artErr) {
+            root.innerHTML = `<div class="p-6 text-center space-y-3 bg-amber-50">
+              <div class="text-5xl">🚜</div>
+              <div class="font-black text-lg text-amber-950">${vi ? 'Chưa tải được gói ảnh 3D (cart-art.js)' : 'Could not load 3D cart art pack'}</div>
+              <p class="text-xs sm:text-sm font-bold text-amber-800 max-w-md mx-auto">${vi ? 'Kiểm tra lại mạng hoặc đảm bảo file cart-art.js nằm cùng thư mục với index.html trên GitHub Pages nha!' : 'Check your connection or ensure cart-art.js is next to index.html.'}</p>
+              <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                <button type="button" onclick="App.retryCartArt()" class="btn-3d btn-sm px-5 py-2.5 rounded-2xl bg-emerald-500 border-2 border-emerald-700 text-white font-extrabold text-sm">🔄 ${vi ? 'Thử tải lại ảnh 3D' : 'Retry 3D Art'}</button>
+                <button type="button" onclick="App.useCartLite()" class="btn-3d btn-sm px-5 py-2.5 rounded-2xl bg-amber-400 border-2 border-amber-600 text-amber-950 font-extrabold text-sm">🛒 ${vi ? 'Chơi chế độ gọn nhẹ' : 'Play Lite Mode'}</button>
+              </div>
+            </div>`;
+            return;
+          }
+          root.innerHTML = `<div class="p-8 text-center space-y-2.5 bg-gradient-to-b from-sky-50 to-amber-50">
+            <div class="text-5xl anim-bob">🐒</div>
+            <div class="font-extrabold text-emerald-900">${vi ? 'Đang mở Vườn Thu Hoạch 3D của Milo...' : "Opening Milo's 3D Harvest Orchard..."}</div>
+            <div class="text-xs font-bold text-emerald-700">${vi ? 'Chỉ tải 1 lần đầu tiên rồi lưu sẵn trên máy!' : 'Loads once and caches on device!'}</div>
+          </div>`;
+          CartArt.load().then(ok => {
+            if (S.cur !== mySession) return;
+            artErr = !ok;
+            draw();
+          });
+          return;
+        }
+
+        const bgUrl = CartArt.get('bg');
+        const miloUrl = CartArt.get('milo_cart');
+        const treeUrl = CartArt.get('tree');
+        const parrotUrl = CartArt.get('parrot');
+        const sqUrl = CartArt.get('squirrel');
+        const tarpUrl = CartArt.get('tarp');
+        const frUrl = CartArt.get(fr.key);
+
+        const stepBOn = (phase !== 'start' && phase !== 'move_tree');
+        const stepCOn = (phase === 'event' || phase === 'move_barn' || phase === 'ask' || phase === 'win');
+        const isMoving = (phase === 'move_tree' || phase === 'move_evt' || phase === 'move_barn');
+        const canTapTree = (phase === 'start' || phase === 'at_tree');
+
+        const visibleFruits = tarpOn && !tarpPop ? 0 : Math.min(15, Math.max(0, cartCount));
+        const manyCls = visibleFruits >= 8 ? 'is-many' : '';
+        const fruitHtml = Array.from({ length: visibleFruits }, () =>
+          `<img src="${frUrl}" alt="" class="ct3d-cart-fruit ${manyCls}" draggable="false"/>`
+        ).join('');
+
+        const treeFruitsHtml = CANOPY_SPOTS.slice(0, Math.min(B, 6)).map((sp, i) => {
+          const isDrop = i < droppedCount;
+          return `<img src="${frUrl}" alt="" class="ct3d-tree-fruit ${isDrop ? 'is-dropped' : ''}" style="left:${sp.x}%;top:${sp.y}%" draggable="false"/>`;
+        }).join('');
+
+        let dockHtml = '';
+        if (phase === 'start') {
+          dockHtml = `
+            <button type="button" onclick="App.cartStep1()" class="ct3d-cta-btn">🚜 ${vi ? `Đẩy xe tới cây thu hoạch (+${B})` : `Push Cart to Tree (+${B})`}</button>
+            <div class="ct3d-status-note">${vi ? 'Bấm nút trên hoặc chạm thẳng vào cây trái cây 3D nha!' : 'Tap the button or the glowing fruit tree!'}</div>`;
+        } else if (phase === 'at_tree') {
+          dockHtml = `
+            <button type="button" onclick="App.cartShakeTree()" class="ct3d-cta-btn ct3d-cta-amber">🌳 ${vi ? `Lắc cây hái +${B} trái!` : `Shake Tree for +${B}!`}</button>
+            <div class="ct3d-status-note">${vi ? 'Chạm vào tán cây để hái trái cây rơi vào thùng xe!' : 'Tap the tree canopy to drop fruits into the cart!'}</div>`;
+        } else if (phase === 'ask') {
+          dockHtml = `
+            <div class="ct3d-choices">
+              ${choices.map(v => `<button type="button" onclick="App.ansCart(${v},this)" class="ct3d-ans-btn"><span>${v}</span><img src="${frUrl}" alt="" class="ct3d-pill-ico" draggable="false"/></button>`).join('')}
+            </div>
+            <div class="ct3d-status-note">${vi ? 'Tấm bạt đang che giấu số trái — con chọn số đúng để mở bạt nha!' : 'Pick the right number to lift the tarp!'}</div>`;
+        } else if (phase === 'win') {
+          dockHtml = `
+            <div class="font-black text-lg sm:text-xl text-amber-200">✨ ${A} + ${B} ${isSub ? '−' : '+'} ${C} = ${ans} ${fr.ico} ${isVip ? '👑 +5 🍌!' : ''} ✨</div>`;
+        } else {
+          const msg = phase === 'move_tree' ? (vi ? 'Milo đang đẩy xe tới gốc cây...' : 'Milo is pushing the cart to the tree...')
+            : (phase === 'shaking' ? (vi ? `Lắc cây nào! +${B} trái rơi vào xe...` : `Shaking tree! +${B} fruits dropping...`)
+            : (phase === 'move_evt' ? (vi ? 'Milo đẩy xe tiếp ra ngã ba...' : 'Milo rolls down the path...')
+            : (phase === 'event' ? (isSub ? (vi ? `Á! Chú vẹt tinh nghịch gắp bớt ${C} trái!` : `Uh oh! Parrot snatched ${C} fruits!`) : (vi ? `Bạn sóc vui tính tung thêm ${C} trái!` : `Friendly squirrel tossed ${C} more!`))
+            : (vi ? 'Milo phủ bạt và đẩy xe về nhà kho...' : 'Milo covers the cart and heads to the barn...'))));
+          dockHtml = `<div class="ct3d-status-note text-base">🚜 ${msg}</div>`;
+        }
+
+        root.innerHTML = `
+          <div class="ct3d-wrap">
+            <div class="ct3d-stage">
+              <img src="${bgUrl}" alt="" class="ct3d-bg" draggable="false"/>
+
+              <!-- Thanh công thức 3 chặng -->
+              <div class="ct3d-hud">
+                <span class="ct3d-pill ct3d-pill-a"><img src="${frUrl}" alt="" class="ct3d-pill-ico" draggable="false"/>${A}</span>
+                <span class="ct3d-arrow">➔</span>
+                <span class="ct3d-pill ${stepBOn ? 'ct3d-pill-add' : 'ct3d-pill-dim'}">🌳 +${B}</span>
+                <span class="ct3d-arrow">➔</span>
+                <span class="ct3d-pill ${stepCOn ? (isSub ? 'ct3d-pill-sub' : 'ct3d-pill-add') : 'ct3d-pill-dim'}">${isSub ? '🦜 −' : '🐿️ +'}${C}</span>
+                <span class="ct3d-arrow">=</span>
+                <span class="ct3d-pill ${phase === 'win' ? 'ct3d-pill-win' : 'ct3d-pill-ans'}">${phase === 'win' ? ans : '?'}</span>
+                <button type="button" onclick="App.replayCart()" class="ct3d-replay-btn">🔄 <span class="hidden sm:inline">${vi ? 'Xem lại' : 'Replay'}</span></button>
+              </div>
+
+              ${showMidHint && roundIdx < 2 && phase !== 'win' ? `<div class="ct3d-sub-hint">💡 ${A} + ${B} = ${mid} ${fr.ico}</div>` : ''}
+
+              <!-- Cây trái cây 3D tương tác ở giữa -->
+              <div onclick="${canTapTree ? (phase === 'start' ? 'App.cartStep1()' : 'App.cartShakeTree()') : ''}"
+                   class="ct3d-tree-wrap ${canTapTree ? 'is-clickable' : ''} ${phase === 'shaking' ? 'is-shaking' : ''}">
+                <img src="${treeUrl}" alt="" class="ct3d-tree-img" draggable="false"/>
+                ${treeFruitsHtml}
+                ${(phase === 'start' || phase === 'move_tree' || phase === 'at_tree') ? `<div class="ct3d-tree-tag">+${B} ${fr.ico}</div>` : ''}
+              </div>
+
+              <!-- Nhân vật sự kiện Chặng 3: Vẹt (-C) hoặc Sóc (+C) -->
+              ${isSub ? `
+                <div class="ct3d-parrot ${parrotState === 'swoop' ? 'is-swoop' : (parrotState === 'away' ? 'is-away' : 'is-idle')}">
+                  <img src="${parrotUrl}" alt="" class="w-full h-full object-contain" draggable="false"/>
+                  ${parrotState === 'swoop' || parrotState === 'away' ? `<div class="ct3d-parrot-bag">−${C} <img src="${frUrl}" alt="" class="ct3d-pill-ico" draggable="false"/></div>` : ''}
+                </div>` : `
+                <div class="ct3d-squirrel ${squirrelState === 'toss' ? 'is-toss' : 'is-idle'}">
+                  <img src="${sqUrl}" alt="" class="w-full h-full object-contain" draggable="false"/>
+                  ${phase !== 'win' ? `<div class="ct3d-tree-tag" style="top:-16%">+${C} ${fr.ico}</div>` : ''}
+                </div>`}
+
+              <!-- Khỉ Milo đẩy Xe Cút Kít gỗ 3D -->
+              <div id="ct-milo-rig" class="ct3d-milo-rig ${isMoving ? 'is-moving' : ''} ${phase === 'win' ? 'is-win' : ''}" style="left:${miloLeftPct()}">
+                <div class="ct3d-milo-inner">
+                  ${isMoving ? `<div class="ct3d-dust">💨</div>` : ''}
+                  <img src="${miloUrl}" alt="Milo" class="ct3d-milo-img" draggable="false"/>
+                  <div class="ct3d-tray-fruits">${fruitHtml}</div>
+                  ${tarpOn ? `<div id="ct-tarp" class="ct3d-tarp-wrap ${tarpPop ? 'is-pop' : ''}">
+                    <img src="${tarpUrl}" alt="" class="ct3d-tarp-img" draggable="false"/>
+                    ${!tarpPop ? `<div class="ct3d-tarp-q">?</div>` : ''}
+                  </div>` : ''}
+                  ${(!tarpOn || phase === 'win') ? `<div class="ct3d-count-tag">${fr.ico} ${cartCount}</div>` : ''}
+                </div>
+              </div>
+
+              ${floatFx ? `<div class="ct3d-float-fx" style="left:${floatFx.left};top:${floatFx.top};background:${floatFx.col}">${floatFx.text}</div>` : ''}
+              ${isVip ? `<div class="ct3d-vip-pill">👑 ${vi ? 'Chuyến Xe Vàng VIP +5 🍌' : 'VIP Golden Run +5 🍌'}</div>` : ''}
+            </div>
+
+            <!-- Kệ gỗ điều khiển & 4 đáp án tách biệt -->
+            <div class="ct3d-dock">${dockHtml}</div>
+          </div>`;
+      }
+
+      function runEventAndBarn() {
+        phase = 'move_evt';
+        draw();
+        cTime(() => {
+          phase = 'event';
+          if (isSub) {
+            parrotState = 'swoop';
+            SFX.chop();
+            floatFx = { text: `−${C} ${fr.ico}`, col: '#E11D48', left: '62%', top: '34%' };
+          } else {
+            squirrelState = 'toss';
+            SFX.win(1);
+            floatFx = { text: `+${C} ${fr.ico}`, col: '#059669', left: '62%', top: '34%' };
+          }
+          cartCount = ans;
+          draw();
+          cTime(() => {
+            if (isSub) parrotState = 'away';
+            else squirrelState = 'idle';
+            floatFx = null;
+            tarpOn = true;
+            tarpPop = false;
+            SFX.pop();
+            phase = 'move_barn';
+            draw();
+            cTime(() => {
+              phase = 'ask';
+              draw();
+            }, 680);
+          }, 820);
+        }, 580);
+      }
+
+      function doShakeSequence() {
+        if (phase === 'shaking') return;
+        phase = 'shaking';
+        droppedCount = 0;
+        floatFx = { text: `+${B} ${fr.ico}`, col: '#16A34A', left: '47%', top: '26%' };
+        draw();
+        const drops = Math.min(B, 6);
+        const stepMs = Math.max(95, Math.min(145, Math.round(560 / drops)));
+        for (let k = 1; k <= drops; k++) {
+          cTime(() => {
+            droppedCount = k;
+            cartCount = A + Math.round((k / drops) * B);
+            SFX.pop();
+            draw();
+          }, k * stepMs);
+        }
+        cTime(() => {
+          cartCount = mid;
+          floatFx = null;
+          if (roundIdx < 2) showMidHint = true;
+          draw();
+          cTime(() => runEventAndBarn(), 560);
+        }, drops * stepMs + 220);
+      }
+
+      App.cartStep1 = () => {
+        if (S.cur !== mySession || S.cur.locked || phase !== 'start') return;
+        Voice.stop();
+        SFX.pop();
+        phase = 'move_tree';
+        draw();
+        cTime(() => {
+          phase = 'at_tree';
+          draw();
+        }, 680);
+      };
+
+      App.cartShakeTree = () => {
+        if (S.cur !== mySession || S.cur.locked || phase !== 'at_tree') return;
+        Voice.stop();
+        doShakeSequence();
+      };
+
+      App.replayCart = () => {
+        if (S.cur !== mySession || S.cur.locked) return;
+        Voice.stop();
+        clearCartTimers();
+        phase = 'start';
+        cartCount = A;
+        droppedCount = 0;
+        tarpOn = false;
+        tarpPop = false;
+        parrotState = 'idle';
+        squirrelState = 'idle';
+        floatFx = null;
+        showMidHint = false;
+        draw();
+        if (useLite) {
+          cTime(() => { SFX.pop(); cartCount = mid; phase = 'at_tree'; draw(); }, 550);
+          cTime(() => { SFX.pop(); cartCount = ans; phase = 'event'; draw(); }, 1150);
+          cTime(() => { phase = 'ask'; draw(); }, 1750);
+          return;
+        }
+        cTime(() => {
+          SFX.pop();
+          phase = 'move_tree';
+          draw();
+          cTime(() => doShakeSequence(), 660);
+        }, 420);
+      };
+
+      App.ansCart = (v, btn) => {
+        if (S.cur !== mySession || S.cur.locked) return;
+        if (v === ans) {
+          tarpPop = true;
+          cartCount = ans;
+          phase = 'win';
+          if (isVip) {
+            S.bananas += 5;
+            const hb = document.getElementById('hdr-bananas');
+            if (hb) hb.textContent = S.bananas;
+            launchConfetti(45);
+          }
+          draw();
+          const winTxt = isVip
+            ? (vi ? `👑 Chuẩn luôn! ${A} + ${B} ${isSub ? '−' : '+'} ${C} = ${ans} (+5 🍌 VIP!)` : `👑 VIP Win! ${A} + ${B} ${isSub ? '−' : '+'} ${C} = ${ans} (+5 🍌!)`)
+            : `${A} + ${B} ${isSub ? '−' : '+'} ${C} = ${ans} ${fr.ico}!`;
+          roundWin(winTxt, 1450);
+        } else {
+          const tarpEl = document.getElementById('ct-tarp');
+          if (tarpEl) {
+            tarpEl.classList.remove('anim-shake');
+            void tarpEl.offsetWidth;
+            tarpEl.classList.add('anim-shake');
+          }
+          const hint = v < ans
+            ? (vi ? 'Nhiều hơn chút nữa nha con! Bấm 🔄 Xem lại nếu cần nhớ lại nha!' : 'A bit more! Tap Replay to watch again!')
+            : (vi ? 'Ít hơn chút nữa nha con! Bấm 🔄 Xem lại nếu cần nhớ lại nha!' : 'A bit less! Tap Replay to watch again!');
+          roundWrong(btn, hint);
+        }
+      };
+
+      App.retryCartArt = () => {
+        if (S.cur !== mySession) return;
+        SFX.pop();
+        useLite = false;
+        artErr = false;
+        draw();
+        CartArt.load({ forceRetry: true }).then(ok => {
+          if (S.cur !== mySession) return;
+          artErr = !ok;
+          draw();
+        });
+      };
+
+      App.useCartLite = () => {
+        if (S.cur !== mySession) return;
+        SFX.pop();
+        useLite = true;
+        phase = 'ask';
+        cartCount = ans;
+        draw();
+      };
+
+      draw();
     }
 
     /* (6) QUÁN SINH TỐ RỪNG XANH — GIAO DIỆN 3D TÁCH LỚP PIXAR + CÁCH 1 (TỐI ĐA 3 RỔ) */
